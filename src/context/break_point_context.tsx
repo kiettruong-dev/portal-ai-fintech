@@ -6,27 +6,35 @@ interface BreakPointContextType {
   isMobile: boolean
   isTablet: boolean
   isDesktop: boolean
+  isLargeDesktop?: boolean
 }
 const BreakPointContext = createContext<BreakPointContextType>({
   isMobile: false,
   isTablet: false,
-  isDesktop: false
+  isDesktop: false,
+  isLargeDesktop: false
 })
 
 const BreakPointProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
-  const { xs, sm, md, lg } = useBreakpoint()
+  const { xs, sm, md, lg, xl } = useBreakpoint()
 
   const [isMobile, setIsMobile] = useState<boolean>(!!xs)
   const [isTablet, setIsTablet] = useState<boolean>(!!md)
   const [isDesktop, setIsDesktop] = useState<boolean>(!!lg)
+  const [isLargeDesktop, setIsLargeDesktop] = useState<boolean>(!!xl)
 
   React.useEffect(() => {
     setIsMobile(!!xs)
     setIsTablet(!!md)
     setIsDesktop(!!lg)
-  }, [sm, md, lg])
+    setIsLargeDesktop(!!xl)
+  }, [sm, md, lg, xl, xs])
 
-  return <BreakPointContext value={{ isMobile, isTablet, isDesktop }}>{children}</BreakPointContext>
+  return (
+    <BreakPointContext.Provider value={{ isMobile, isTablet, isDesktop, isLargeDesktop }}>
+      {children}
+    </BreakPointContext.Provider>
+  )
 }
 
 export { BreakPointContext, BreakPointProvider }

@@ -6,7 +6,9 @@ export const theme: ThemeConfig = {
   },
   components: {
     Input: {
-      colorFillTertiary: '#F1F3F5'
+      colorFillTertiary: '#F1F3F5',
+      paddingBlockLG: 10,
+      inputFontSizeLG: 18
     },
     Menu: {
       itemSelectedBg: 'rgba(50, 60, 230, 0.1)',
@@ -15,9 +17,13 @@ export const theme: ThemeConfig = {
       subMenuItemSelectedColor: '#323CE6'
     },
     Button: {
-      colorPrimary: '#323CE6',
-      colorPrimaryHover: 'rgba(50,60,230,.85)',
-      colorPrimaryBg: '#323CE6'
+      colorPrimary: '#389e0d',
+      colorPrimaryHover: '#52c41a',
+      colorPrimaryBg: '#389e0d',
+
+      contentFontSizeLG: 22,
+      paddingBlockLG: 30,
+      controlHeightLG: 45
     },
     Tabs: {
       itemSelectedColor: '#ec8d4e',

@@ -34,7 +34,7 @@ const LayoutSider = () => {
     >
       <Flex vertical gap={20} style={{ height: '100vh', padding: '0 20px' }}>
         <Flex justify='center' align='center' gap={10}>
-          <Image width={150} preview={false} src={logoText}></Image>
+          <Image width={80} preview={false} src={logoText}></Image>
         </Flex>
 
         <LayoutSiderMenu />

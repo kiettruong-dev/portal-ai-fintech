@@ -40,7 +40,7 @@ const LayoutDrawer = () => {
       width={WIDTH_SIDER}
       title={
         <Row justify='center' align='middle'>
-          <Image onClick={() => navigate('/')} alt='logo' src={logoText} preview={false} width={220} height={80} />
+          <Image onClick={() => navigate('/')} alt='logo' src={logoText} preview={false} width={80} height={80} />
         </Row>
       }
     >
