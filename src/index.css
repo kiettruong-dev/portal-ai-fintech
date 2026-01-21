@@ -1,0 +1,59 @@
+:root {
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+}
+body {
+  margin: 0;
+  padding: 0;
+  font-size: 16px;
+  box-sizing: border-box;
+  background-image: #f5f7f9;
+}
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+.ant-typography {
+  margin: 0 !important;
+}
+input:-webkit-autofill {
+  /* box-shadow: 0 0 0 1000px transparent inset !important; */
+  -webkit-text-fill-color: #000; /* giữ màu chữ */
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+.container-body {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 100vh;
+  padding: 24px;
+  background-color: #fff;
+  border-radius: 20px;
+  box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+}
+.w-full {
+  width: 100%;
+}
+.label-table-center .ant-table-thead > tr > th {
+  text-align: center !important;
+}
+.m-0 {
+  margin: 0 !important;
+}
+/* global.css */
+.rk-fullwidth {
+  width: 100%;
+}
+
+/* ép mọi button hoặc anchor con của wrapper full width */
+.rk-fullwidth :is(button, a) {
+  width: 100% !important;
+  display: inline-flex; /* đảm bảo nội dung căn giữa */
+  justify-content: center;
+  align-items: center;
+  box-sizing: border-box;
+  padding-left: 12px; /* tuỳ chỉnh nếu muốn */
+  padding-right: 12px;
+}

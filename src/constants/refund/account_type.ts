@@ -1,0 +1,9 @@
+export const ACCOUNT_TYPE = {
+  ACCOUNT_NUMBER: 'ACCOUNT_NUMBER',
+  CARD_NUMBER: 'CARD_NUMBER'
+}
+
+export const ACCOUNT_TYPE_VNAME: Record<string, string> = {
+  [ACCOUNT_TYPE.ACCOUNT_NUMBER]: 'SỐ TÀI KHOẢN',
+  [ACCOUNT_TYPE.CARD_NUMBER]: 'SỐ THẺ'
+}

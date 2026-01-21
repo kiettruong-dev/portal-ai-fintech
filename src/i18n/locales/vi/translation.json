@@ -1,0 +1,85 @@
+{
+  "validation": {
+    "required_email": "Vui lòng nhập email",
+    "invalid_email": "Email không đúng định dạng",
+    "required_password": "Vui lòng nhập mật khẩu",
+    "token": {
+      "symbol": "Vui lòng nhập Symbol",
+      "network": "Vui lòng chọn network",
+      "address": "Vui lòng nhập địa chỉ token",
+      "decimal": "Vui lòng nhập decimal",
+      "exchangeRate_minimum": "Vui lòng nhập tỷ giá tối thiểu",
+      "exchangeRate_maximum": "Vui lòng nhập tỷ giá tối đa",
+      "rpc": "Vui lòng nhập RPC",
+      "format": "Vui lòng nhập đúng định dạng",
+      "paymentContract": "Vui lòng nhập địa chỉ hợp đồng thanh toán",
+      "type": "Vui lòng chọn loại token"
+    }
+  },
+  "common": {
+    "input_enter": "Nhập",
+    "status": "Trạng thái",
+    "action": "Thao tác",
+    "tooltip": {
+      "detail": "Chi tiết",
+      "status_active": "Kích hoạt",
+      "status_inactive": "Vô hiệu hoá"
+    },
+    "popConfirm": {
+      "cancelText": "Hủy",
+      "okText": "Xác nhận",
+      "title": "Bạn có chắc muốn"
+    },
+    "status_active": "Đang hoạt động",
+    "status_inactive": "Ngưng hoạt động",
+    "status_all": "Tất cả",
+    "paginate": {
+      "total": "Tổng"
+    },
+    "button": {
+      "edit": "Chỉnh Sửa",
+      "add": "Thêm",
+      "cancel": "Hủy",
+      "confirm": "Xác nhận"
+    }
+  },
+  "slides": [
+    {
+      "title": "Chủ động kiểm soát cổng thanh toán",
+      "description": "Quản lý và bật/tắt linh hoạt các cổng như crypto, GPay, PayPal..."
+    },
+    {
+      "title": "Kiểm soát token linh hoạt",
+      "description": "Thêm, sửa hoặc tắt token cho kiểm thử và quản trị dễ dàng."
+    },
+    {
+      "title": "Cấu hình & theo dõi phí giao dịch",
+      "description": "Thiết lập phí theo cổng, kiểm soát mức phí rõ ràng."
+    },
+    {
+      "title": "Hoàn tiền & theo dõi lịch sử mua eSIM",
+      "description": "Hoàn tiền dễ dàng, hỗ trợ khách hàng nhanh chóng."
+    }
+  ],
+
+  "auth": {
+    "login_prompt": "Vui lòng nhập thông tin đăng nhập của bạn để đăng nhập!",
+    "welcome_back": "Chào mừng trở lại!",
+    "password": "Mật khẩu",
+    "login": "Đăng nhập"
+  },
+  "token": {
+    "title": "Danh sách token",
+    "add_token": "Thêm token",
+    "detail_token": "Chi tiết token",
+    "type": "Loại token",
+    "address": "Địa chỉ token",
+    "paymentContract": "Địa chỉ hợp đồng thanh toán",
+    "exchangeRate": {
+      "minimum": "Tỷ giá tối thiểu",
+      "maximum": "Tỷ giá tối đa",
+      "minViolation": "Tỷ giá khi đổi sang VND không vượt tỷ giá tối thiểu",
+      "maxViolation": "Tỷ giá khi đổi sang VND không vượt tỷ giá tối đa"
+    }
+  }
+}

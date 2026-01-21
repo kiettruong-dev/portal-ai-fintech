@@ -1,0 +1,85 @@
+{
+  "validation": {
+    "required_email": "Please enter your email",
+    "required_password": "Please enter your password",
+    "invalid_email": "Invalid email format",
+    "token": {
+      "symbol": "Please enter the symbol",
+      "network": "Please select a network",
+      "address": "Please enter the token address",
+      "decimal": "Please enter the decimal",
+      "exchangeRate_minimum": "Please enter the minimum exchange rate",
+      "exchangeRate_maximum": "Please enter the maximum exchange rate",
+      "rpc": "Please enter the RPC",
+      "format": "Please enter the correct format",
+      "paymentContract": "Please enter the payment contract address",
+      "type": "Please select a token type"
+    }
+  },
+  "common": {
+    "input_enter": "Enter",
+    "status": "Status",
+    "action": "Action",
+    "tooltip": {
+      "detail": "Detail",
+      "status_active": "Active",
+      "status_inactive": "Inactive"
+    },
+    "popConfirm": {
+      "cancelText": "Cancel",
+      "okText": "Confirm",
+      "title": "Are you sure"
+    },
+    "status_active": "Active",
+    "status_inactive": "Inactive",
+    "status_all": "All",
+    "paginate": {
+      "total": "Total"
+    },
+    "button": {
+      "edit": "Edit",
+      "add": "Add",
+      "cancel": "Cancel",
+      "confirm": "Confirm"
+    }
+  },
+  "slides": [
+    {
+      "title": "Proactively control your payment gateways",
+      "description": "Manage and flexibly toggle gateways like crypto, GPay, PayPal..."
+    },
+    {
+      "title": "Flexibly manage supported tokens",
+      "description": "Add, edit, or disable tokens for testing and admin."
+    },
+    {
+      "title": "Configure & track transaction fees",
+      "description": "Set fees by gateway, ensure transparent control."
+    },
+    {
+      "title": "Refund & track eSIM purchase history",
+      "description": "Easily refund and support users effectively."
+    }
+  ],
+
+  "auth": {
+    "login_prompt": "Please enter your login information to sign in!",
+    "welcome_back": "Welcome back!",
+    "password": "Password",
+    "login": "Login"
+  },
+  "token": {
+    "title": "List token",
+    "add_token": "Add token",
+    "detail_token": "Detail token",
+    "type": "Token type",
+    "address": "Token address",
+    "paymentContract": "Payment contract address",
+    "exchangeRate": {
+      "minimum": "Minimum exchange rate",
+      "maximum": "Maximum exchange rate",
+      "minViolation": "Exchange rate to VND must not be lower than the minimum rate",
+      "maxViolation": "Exchange rate to VND must not exceed the maximum rate"
+    }
+  }
+}

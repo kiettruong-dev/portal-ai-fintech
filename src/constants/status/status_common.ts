@@ -1,0 +1,4 @@
+export const STATUS_COMMON = {
+  ACTIVE: 'ACTIVE',
+  INACTIVE: 'INACTIVE'
+}
