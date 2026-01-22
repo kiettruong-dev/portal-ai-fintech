@@ -1,14 +1,13 @@
 //node_modules
 import { Button, Col, Flex, Form, InputNumber, Row, Select, type FormProps } from 'antd'
-import { useTranslation } from 'react-i18next'
 //components
 //hooks
+import { useModal, usePaymentConfig } from '@/hooks'
 //utils
 //contexts
 //constants
 import { currencies } from '@/constants'
 import { GateWay, PaymentMethod } from '@/constants/payment_config'
-import { useModal, usePaymentConfig } from '@/hooks'
 
 //styles
 const { Item } = Form
@@ -17,14 +16,13 @@ const AddPaymentConfig = () => {
   const [form] = Form.useForm()
   // -------------------------- STATE -------------------------
   // -------------------------- HOOKS -------------------------
-  const { t } = useTranslation()
   const { mutationCreate } = usePaymentConfig()
   const { handleCloseModal } = useModal()
   // -------------------------- QUERIES -----------------------
   // -------------------------- FUNCTIONS ---------------------
   const handleCancel = () => {
-    form.resetFields()
     handleCloseModal()
+    form.resetFields()
   }
   const onFinish: FormProps['onFinish'] = async (values) => {
     mutationCreate.mutate(values)
@@ -53,7 +51,7 @@ const AddPaymentConfig = () => {
 
   return (
     <Form layout='vertical' form={form} onFinish={onFinish}>
-      <Row gutter={[16, 16]}>
+      <Row gutter={[16, 8]}>
         <Col span={12}>
           <Item
             name='gateway'
@@ -114,7 +112,7 @@ const AddPaymentConfig = () => {
               min={0}
               max={100}
               step={0.1}
-              addonAfter='%'
+              suffix='%'
             />
           </Item>
         </Col>
@@ -177,11 +175,11 @@ const AddPaymentConfig = () => {
         <Col span={24}>
           <Item>
             <Flex justify='space-between' align='center' gap={16}>
-              <Button onClick={handleCancel} danger size='large' className='w-full'>
-                {t('common.button.cancel')}
+              <Button onClick={handleCancel} danger size='middle' className='w-full'>
+                Huỷ
               </Button>
-              <Button htmlType='submit' type='primary' size='large' className='w-full'>
-                {t('common.button.add')}
+              <Button htmlType='submit' type='primary' size='middle' className='w-full'>
+                Thêm cấu hình
               </Button>
             </Flex>
           </Item>

@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react'
 //utils
 import useDebounce from '@/utils/useDebounce'
 import { useCustomer } from '@/hooks'
+import { IoSearchOutline } from 'react-icons/io5'
 //contexts
 //constants
 //styles
@@ -35,13 +36,14 @@ const CustomerFilter = () => {
     <Flex vertical align='center'>
       <Row className='w-full' gutter={[16, 16]}>
         <Col xs={24} md={24} lg={24}>
-          <Input.Search
+          <Input
             onChange={(e) => setSearch(e.target.value)}
             allowClear
             placeholder='Tìm kiếm email khách hàng'
             style={{ width: '100%' }}
-            size='large'
-          ></Input.Search>
+            size='middle'
+            prefix={<IoSearchOutline size={20} />}
+          ></Input>
         </Col>
       </Row>
     </Flex>

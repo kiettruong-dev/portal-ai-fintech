@@ -8,22 +8,28 @@ export const theme: ThemeConfig = {
     Input: {
       colorFillTertiary: '#F1F3F5',
       paddingBlockLG: 10,
-      inputFontSizeLG: 18
+      inputFontSizeLG: 18,
+
+      paddingBlock: 7
     },
     Menu: {
-      itemSelectedBg: 'rgba(50, 60, 230, 0.1)',
-      itemSelectedColor: '#323CE6',
+      itemSelectedBg: '#389e0d',
+      itemSelectedColor: '#fff',
       subMenuItemBg: 'transparent',
-      subMenuItemSelectedColor: '#323CE6'
+      subMenuItemSelectedColor: '#389e0d'
     },
     Button: {
       colorPrimary: '#389e0d',
       colorPrimaryHover: '#52c41a',
       colorPrimaryBg: '#389e0d',
 
+      textTextHoverColor: '#52c41a',
+
       contentFontSizeLG: 22,
-      paddingBlockLG: 30,
-      controlHeightLG: 45
+      controlHeightLG: 45,
+
+      controlHeight: 40,
+      contentFontSize: 18
     },
     Tabs: {
       itemSelectedColor: '#ec8d4e',

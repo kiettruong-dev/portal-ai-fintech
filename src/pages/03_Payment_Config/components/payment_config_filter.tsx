@@ -12,6 +12,7 @@ import useDebounce from '@/utils/useDebounce'
 //constants
 import { currencies, STATUS_COMMON } from '@/constants'
 import { PaymentMethod } from '@/constants/payment_config'
+import { IoSearchOutline } from 'react-icons/io5'
 
 //styles
 const PaymentConfigFilter = () => {
@@ -73,9 +74,10 @@ const PaymentConfigFilter = () => {
     <Flex vertical align='center'>
       <Row className='w-full' gutter={[16, 16]}>
         <Col xs={24} md={12} lg={8}>
-          <Input.Search
+          <Input
+            prefix={<IoSearchOutline size={20} />}
             placeholder='Tìm kiếm cổng thanh toán'
-            size='large'
+            size='middle'
             onChange={(e) => setSearch(e.target.value)}
           />
         </Col>

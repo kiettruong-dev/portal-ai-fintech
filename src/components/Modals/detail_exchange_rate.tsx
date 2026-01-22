@@ -330,13 +330,13 @@ const DetailExchangeRate = () => {
             title={`${t('common.popConfirm.title')} ${data.status.toUpperCase() === STATUS_COMMON.ACTIVE ? t('common.tooltip.status_inactive').toLowerCase() : t('common.tooltip.status_active').toLowerCase()}?`}
             onConfirm={() => handleUpdateStatus()}
           >
-            <Button danger={data.status.toUpperCase() === STATUS_COMMON.ACTIVE} size='large' className='w-full'>
+            <Button danger={data.status.toUpperCase() === STATUS_COMMON.ACTIVE} size='middle' className='w-full'>
               {data.status.toUpperCase() === STATUS_COMMON.ACTIVE
                 ? t('common.tooltip.status_inactive')
                 : t('common.tooltip.status_active')}
             </Button>
           </Popconfirm>
-          <Button onClick={() => setIsEdit(true)} type='primary' size='large' className='w-full'>
+          <Button onClick={() => setIsEdit(true)} type='primary' size='middle' className='w-full'>
             {t('common.button.edit')}
           </Button>
         </Flex>

@@ -45,9 +45,9 @@ const StatisticalContentModule = ({ domain }: { domain: string }) => {
               {formatMoney(Number(totalRevenue))} {mapCurrency[domain]}
             </Title>
           </Flex>
-          <WrapperModuleTotal $bgColor='#e6f4ff' width={80} height={80}>
-            <WrapperModuleTotal $bgColor='#bae0ffcb' width={60} height={60}>
-              <TbMoneybag size={32} color='#4096ff' />
+          <WrapperModuleTotal $bgColor='#effde1' width={80} height={80}>
+            <WrapperModuleTotal $bgColor='#d9f7be' width={60} height={60}>
+              <TbMoneybag size={32} color='#389e0d' />
             </WrapperModuleTotal>
           </WrapperModuleTotal>
         </ModuleTotal>

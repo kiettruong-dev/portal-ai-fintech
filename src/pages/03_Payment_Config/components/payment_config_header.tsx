@@ -44,7 +44,7 @@ const PaymentConfigHeader = () => {
           style={{ width: isMobile ? '100%' : 'auto' }}
           onClick={handleAddConfig}
           icon={<FiPlus size={20} />}
-          size='large'
+          size='middle'
           type='primary'
         >
           Thêm cấu hình

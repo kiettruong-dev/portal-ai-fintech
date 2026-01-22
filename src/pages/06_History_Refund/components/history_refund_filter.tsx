@@ -11,6 +11,7 @@ import useDebounce from '@/utils/useDebounce'
 //contexts
 //constants
 import { ORDER_BY, ORDER_BY_VN, REFUND_SORT_BY, REFUND_SORT_BY_VN, STATUS_REFUND } from '@/constants'
+import { IoSearchOutline } from 'react-icons/io5'
 //styles
 const HistoryRefundFilter = () => {
   // -------------------------- VAR ---------------------------
@@ -58,13 +59,14 @@ const HistoryRefundFilter = () => {
     <Flex vertical align='center'>
       <Row className='w-full' gutter={[16, 16]}>
         <Col xs={24} md={12} lg={10}>
-          <Input.Search
+          <Input
             onChange={(e) => setSearch(e.target.value)}
             allowClear
             placeholder='Tìm kiếm (số tài khoản, tên ngân hàng)'
             style={{ width: '100%' }}
-            size='large'
-          ></Input.Search>
+            size='middle'
+            prefix={<IoSearchOutline size={20} />}
+          ></Input>
         </Col>
 
         <Col xs={24} md={12} lg={6}>

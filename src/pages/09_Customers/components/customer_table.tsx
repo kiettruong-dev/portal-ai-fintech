@@ -11,10 +11,12 @@ import { use } from 'react'
 import { useTranslation } from 'react-i18next'
 import { BiDetail } from 'react-icons/bi'
 import { GoHistory } from 'react-icons/go'
+import { useNavigate } from 'react-router-dom'
 
 const { Text } = Typography
 const CustomerTable = () => {
   // -------------------------- VAR ---------------------------
+  const navigate = useNavigate()
   const { t } = useTranslation()
   const { isMobile } = use(BreakPointContext)
   // -------------------------- STATE -------------------------
@@ -109,8 +111,8 @@ const CustomerTable = () => {
             </Tooltip>
             <Tooltip placement='top' title={'Lịch sử mua hàng'}>
               <Button
-                href={`${ROUTES.PRIVATE.ADMIN.ROOT_ADMIN}?email=${record.email}`}
-                type='link'
+                onClick={() => navigate(`${ROUTES.PRIVATE.ADMIN.ROOT_ADMIN}?email=${record.email}`)}
+                type='text'
                 icon={<GoHistory size={22} />}
               />
             </Tooltip>

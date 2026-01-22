@@ -14,7 +14,7 @@ import { ContainerLogin } from './styled'
 
 const LoginPage = () => {
   // -------------------------- VAR ---------------------------
-  const { isDesktop, isLargeDesktop } = use(BreakPointContext)
+  const { isDesktop } = use(BreakPointContext)
   // -------------------------- STATE -------------------------
   // -------------------------- HOOKS -------------------------
   // -------------------------- QUERIES -----------------------

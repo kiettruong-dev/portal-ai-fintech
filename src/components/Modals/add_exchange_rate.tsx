@@ -134,7 +134,7 @@ const AddExchangeRate = () => {
           style={{ width: '100%' }}
           size='large'
           placeholder='Nhập tỷ giá'
-          addonAfter={targetCurrency}
+          suffix={targetCurrency}
         />
       </Item>
 
@@ -147,7 +147,7 @@ const AddExchangeRate = () => {
           min={0}
           max={100}
           step={0.00001}
-          addonAfter='%'
+          suffix='%'
           style={{ width: '100%' }}
           size='large'
           placeholder='Nhập giá trị on-top'
@@ -172,15 +172,15 @@ const AddExchangeRate = () => {
           size='large'
           placeholder='Giá trị sau on-top'
           value={finalValue}
-          addonAfter={targetCurrency}
+          suffix={targetCurrency}
         />
       </Item>
       <Item>
         <Flex gap={10}>
-          <Button size='large' danger className='w-full' onClick={handleCancel}>
+          <Button size='middle' danger className='w-full' onClick={handleCancel}>
             Huỷ
           </Button>
-          <Button htmlType='submit' size='large' className='w-full' type='primary'>
+          <Button htmlType='submit' size='middle' className='w-full' type='primary'>
             Thêm
           </Button>
         </Flex>

@@ -13,6 +13,7 @@ import useDebounce from '@/utils/useDebounce'
 //constants
 import { currencies, STATUS_ORDER, PaymentMethod, GateWay } from '@/constants'
 import { useSearchParams } from 'react-router-dom'
+import { IoSearchOutline } from 'react-icons/io5'
 
 //styles
 const { RangePicker } = DatePicker
@@ -116,14 +117,15 @@ const HistoryOrderFilter = () => {
     <Flex vertical align='center'>
       <Row className='w-full' gutter={[16, 16]}>
         <Col xs={24} md={24} lg={12}>
-          <Input.Search
+          <Input
             onChange={handleInputChange}
             allowClear
             placeholder='Tìm kiếm (mã hóa đơn, số điện thoại, email)'
             style={{ width: '100%' }}
-            size='large'
             value={search as string}
-          ></Input.Search>
+            size='middle'
+            prefix={<IoSearchOutline size={20} />}
+          ></Input>
         </Col>
         <Col xs={24} md={12} lg={12}>
           <RangePicker

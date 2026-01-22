@@ -336,7 +336,7 @@ const DetailPaymentConfig = () => {
           <Divider className='m-0' />
         </>
       )}
-      <Button size='large' className='w-full' type='primary' onClick={() => setIsEdit(true)}>
+      <Button size='middle' className='w-full' type='primary' onClick={() => setIsEdit(true)}>
         {t('common.button.edit')}
       </Button>
     </Row>
