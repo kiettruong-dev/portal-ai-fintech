@@ -6,25 +6,27 @@ export interface LoginType {
 }
 
 export interface ResponseLoginType {
-  access_token: string
-  refresh_token: string
+  accessToken: string
   role: string
 }
 
 export interface ResponseRefreshType {
-  access_token: string
+  accessToken: string
   role: string
 }
 
 export interface ResponseAuthType {
   id: string
+  code: string
   email: string
-  fullName: string
+  method: string
   status: string
-  role: string
+  roleId: number
   createdAt: string
   updatedAt: string
   lastLogin: string
+  role: string
+  isSetPassword: boolean
 }
 
 export type ResponseAuth = BaseResponse<ResponseLoginType>

@@ -1,5 +1,5 @@
-import { StatusCommon } from '@/components'
-import { DEFAULT_PAGE_SIZE, FORMAT_DATE, KEY_MODAL, ROUTES } from '@/constants'
+import { AuthMethod, StatusCustomer, StatusPurchase } from '@/components'
+import { DEFAULT_PAGE_SIZE, DEFAULT_PAGE_SIZE_OPTIONS, FORMAT_DATE, KEY_MODAL, ROUTES } from '@/constants'
 import { BreakPointContext } from '@/context'
 import { useCustomer, useModal } from '@/hooks'
 import type { CustomerItem } from '@/types'
@@ -25,7 +25,7 @@ const CustomerTable = () => {
   // -------------------------- QUERIES -----------------------
   const { todoQuery, handleChangeParamsListCustomer, queryListCustomerParams } = useCustomer()
   const queryData = useQuery(todoQuery.listCustomer())
-  const data = queryData.data?.data
+  const data = queryData.data?.data.items || []
   const loading = queryData.isLoading
   // -------------------------- FUNCTIONS ---------------------
   // -------------------------- EFFECTS -----------------------
@@ -50,37 +50,49 @@ const CustomerTable = () => {
   }
   // -------------------------- RENDER ------------------------
 
-  const columns: TableColumnsType<any> = [
+  const columns: TableColumnsType<CustomerItem> = [
+    {
+      title: 'STT',
+      key: 'index',
+      width: 80,
+      align: 'center',
+      render: (_, __, index) => <Text>{index + 1}</Text>
+    },
     {
       title: 'Mã khách hàng',
-      dataIndex: 'id',
-      key: 'id',
+      dataIndex: 'code',
+      key: 'code',
       width: 200,
-      align: 'center',
+      align: 'left',
       render: (text) => <Text copyable={{ text }}>{useSortText(text, 6, 6)}</Text>
     },
-
+    {
+      title: 'Họ và tên',
+      dataIndex: 'fullName',
+      key: 'fullName',
+      width: 150,
+      align: 'left',
+      render: (value) => <Text>{value}</Text>
+    },
     {
       title: 'Email',
       dataIndex: 'email',
       key: 'email',
       width: 250,
-      align: 'center',
+      align: 'left',
       render: (value) => <Text copyable>{value}</Text>
     },
+
     {
-      title: 'Họ và tên',
-      key: 'fullName',
-      width: 150,
+      title: 'Phương thức đăng ký',
+      dataIndex: 'authMethod',
+      key: 'authMethod',
+      width: 180,
       align: 'center',
-      render: (_, record) => (
-        <Text>
-          {record.firstName} {record.lastName}
-        </Text>
-      )
+      render: (text) => <AuthMethod variant='tag' status={text} useColor={false} upperCase />
     },
     {
-      title: 'Ngày tạo',
+      title: 'Ngày đăng ký',
       dataIndex: 'createdAt',
       key: 'createdAt',
       width: 200,
@@ -89,16 +101,25 @@ const CustomerTable = () => {
     },
 
     {
-      title: t('common.status'),
+      title: 'Trạng thái',
       dataIndex: 'status',
       key: 'status',
       width: 180,
       align: 'center' as const,
       fixed: !isMobile ? 'right' : false,
-      render: (text) => <StatusCommon useColor upperCase status={text} variant='text'></StatusCommon>
+      render: (text) => <StatusCustomer useColor upperCase status={text} variant='text'></StatusCustomer>
     },
     {
-      title: t('common.action'),
+      title: 'Trạng thái mua hàng',
+      dataIndex: 'statusPurchase',
+      key: 'statusPurchase',
+      width: 180,
+      align: 'center' as const,
+      fixed: !isMobile ? 'right' : false,
+      render: (text) => <StatusPurchase useColor upperCase status={text} variant='text'></StatusPurchase>
+    },
+    {
+      title: 'Hành động',
       key: 'action',
       align: 'center' as const,
       fixed: 'right',
@@ -129,9 +150,9 @@ const CustomerTable = () => {
       pagination={{
         pageSize: queryListCustomerParams.data.pageSize || DEFAULT_PAGE_SIZE,
         showSizeChanger: true,
-        pageSizeOptions: ['10', '20', '50', '100'],
+        pageSizeOptions: DEFAULT_PAGE_SIZE_OPTIONS,
         showTotal: (total) => `${t('common.paginate.total')} ${total} khách hàng`,
-        total: queryData.data?.total || 0,
+        total: queryData.data?.data.pagination.total || 0,
         current: queryListCustomerParams.data.page || 1
       }}
       rowKey={(record) => record.id}

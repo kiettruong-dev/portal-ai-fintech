@@ -8,7 +8,8 @@ import { API_URL } from '@/apis'
 const api = axios.create({
   timeout: 60000,
   headers: {
-    'Content-Type': 'application/json'
+    'Content-Type': 'application/json',
+    withCredentials: true
   }
 })
 
@@ -36,25 +37,25 @@ api.interceptors.response.use(
       refreshTokenRequest = refreshTokenRequest || handleTokenExpired()
       const result = refreshTokenRequest
       return result
-        .then(({ access_token }: ResponseRefreshType) => {
-          setAccessToken(access_token)
+        .then(({ accessToken }: ResponseRefreshType) => {
+          setAccessToken(accessToken)
           refreshTokenRequest = null
 
-          api.defaults.headers['Authorization'] = `Bearer ${access_token}`
+          api.defaults.headers['Authorization'] = `Bearer ${accessToken}`
           // recall request with new token
           const newConfig = {
             ...error.config,
             headers: {
               ...error.config?.headers,
-              Authorization: `Bearer ${access_token}`
+              Authorization: `Bearer ${accessToken}`
             }
           }
           return api(newConfig)
         })
-        .catch(() => {
-          Cookies.remove(KEY_LOCAL.ACCESS_TOKEN)
-          Cookies.remove(KEY_LOCAL.REFRESH_TOKEN)
-          location.reload()
+        .catch((error) => {
+          console.log('error: ', error)
+          // Cookies.remove(KEY_LOCAL.ACCESS_TOKEN)
+          // location.reload()
         })
     }
     return Promise.reject(error)
@@ -62,16 +63,20 @@ api.interceptors.response.use(
 )
 const handleTokenExpired = () => {
   return new Promise(async (resolve, reject) => {
-    const { refreshToken } = getToken()
     axios
       .post(
         API_URL.REFRESH_TOKEN,
-        { refreshToken: refreshToken },
-        { headers: { Authorization: `Bearer ${refreshToken}` } }
+        {},
+        {
+          headers: {
+            'Content-Type': 'application/json',
+            withCredentials: true
+          }
+        }
       )
       .then((response) => {
-        const { access_token } = response.data.data
-        resolve({ access_token })
+        const { accessToken } = response.data.data
+        resolve({ accessToken })
       })
       .catch((err) => {
         reject(err)

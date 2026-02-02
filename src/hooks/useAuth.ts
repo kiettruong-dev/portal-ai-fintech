@@ -4,7 +4,7 @@ import Cookies from 'js-cookie'
 import { DEFAULT_ERROR, KEY_LOCAL, KEY_QUERY } from '@/constants'
 import type { LoginType } from '@/types'
 import { apiAuth } from '@/apis/api_auth'
-import { getToken, setAccessToken, setKeyLocalStorage, setRefreshToken } from '@/utils'
+import { getToken, setAccessToken, setKeyLocalStorage } from '@/utils'
 import { useNavigate } from 'react-router-dom'
 export const useAuth = () => {
   const queryClient = useQueryClient()
@@ -44,12 +44,10 @@ export const useAuth = () => {
       }
     },
     onSuccess: (data) => {
-      const { access_token, refresh_token, role } = data.data
-      console.log('role: ', role)
+      const { accessToken, role } = data.data
       window.scrollTo(0, 0)
-      queryClient.setQueryData([KEY_QUERY.ACCESS_TOKEN], access_token)
-      setAccessToken(access_token)
-      setRefreshToken(refresh_token)
+      queryClient.setQueryData([KEY_QUERY.ACCESS_TOKEN], accessToken)
+      setAccessToken(accessToken)
       setKeyLocalStorage(KEY_LOCAL.ROLE, role.toUpperCase())
       message.success('Đăng nhập thành công')
     }
@@ -62,7 +60,6 @@ export const useAuth = () => {
     },
     onSuccess: () => {
       Cookies.remove(KEY_LOCAL.ACCESS_TOKEN)
-      Cookies.remove(KEY_LOCAL.REFRESH_TOKEN)
       queryClient.setQueryData([KEY_QUERY.ACCESS_TOKEN], null)
       localStorage.removeItem(KEY_LOCAL.ROLE)
       message.success('Đăng xuất thành công')

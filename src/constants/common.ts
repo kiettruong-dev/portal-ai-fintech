@@ -3,12 +3,21 @@ export const DEFAULT_NULL = '-----------'
 export const FORMAT_DATE = 'HH:mm:ss - DD/MM/YYYY'
 export const DEFAULT_PAGE_SIZE = 10
 export const DEFAULT_PAGE = 1
+export const DEFAULT_PAGE_SIZE_OPTIONS = ['10', '20', '50', '100']
 export const TYPE_ON_TOP = {
   PERCENT: 'PERCENT'
 }
 export const ROLE = {
   ADMIN: 'ADMIN',
   EDITOR: 'EDITOR'
+}
+export const AUTH_METHOD = {
+  MANUAL: 'MANUAL',
+  GOOGLE: 'GOOGLE'
+}
+export const AUTH_METHOD_VN = {
+  [AUTH_METHOD.MANUAL]: 'Thủ công',
+  [AUTH_METHOD.GOOGLE]: 'Google'
 }
 export const ORDER_BY = {
   ASC: 'ASC',

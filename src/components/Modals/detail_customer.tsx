@@ -28,14 +28,12 @@ const DetailCustomer = () => {
     <Row gutter={[16, 16]}>
       <Col span={12}>Mã khách hàng</Col>
       <Col span={12} style={{ textAlign: 'right' }}>
-        <Text copyable>{useSortText(data?.id, 6, 6)}</Text>
+        <Text copyable>{useSortText(data?.code, 6, 6)}</Text>
       </Col>
       <Divider className='m-0' />
       <Col span={12}>Họ và tên khách hàng</Col>
       <Col span={12} style={{ textAlign: 'right' }}>
-        <Text>
-          {data?.firstName} {data?.lastName}
-        </Text>
+        <Text>{data?.fullName}</Text>
       </Col>
       <Divider className='m-0' />
       <Col span={12}>Email khách hàng</Col>

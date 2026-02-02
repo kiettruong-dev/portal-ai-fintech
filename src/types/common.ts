@@ -7,7 +7,12 @@ export interface BaseResponse<T> {
 export interface BaseResponseWithPagination<T> {
   statusCode: string
   message: string
-  data: T
+  data: {
+    items: T
+    pagination: Pagination
+  }
+}
+interface Pagination {
   total: number
   page: number
   pageSize: number

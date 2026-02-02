@@ -8,7 +8,10 @@ export const useCustomer = () => {
   const initialDataList: FilterListCustomer = {
     page: DEFAULT_PAGE,
     pageSize: DEFAULT_PAGE_SIZE,
-    search: null
+    search: null,
+    status: null,
+    statusPurchase: null,
+    method: null
   }
   const queryListCustomerParams = useQuery({
     queryKey: [KEY_QUERY.PARAMS_LIST_CUSTOMER],
