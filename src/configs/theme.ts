@@ -32,9 +32,9 @@ export const theme: ThemeConfig = {
       contentFontSize: 18
     },
     Tabs: {
-      itemSelectedColor: '#ec8d4e',
-      itemHoverColor: '#ec8d4e',
-      inkBarColor: '#ec8d4e'
+      itemSelectedColor: '#389e0d',
+      itemHoverColor: '#389e0d',
+      inkBarColor: '#389e0d'
     },
     DatePicker: {
       activeBorderColor: '#ec8d4e',

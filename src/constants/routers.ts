@@ -21,7 +21,8 @@ export const ROUTES = {
       //STATISTICAL
       STATISTICAL: '/statistical',
       //CUSTOMER
-      CUSTOMER: '/customer'
+      CUSTOMER: '/customer',
+      DETAIL_CUSTOMER: '/customer/:id'
     },
     EDITOR: {
       BLOG: '/blog'

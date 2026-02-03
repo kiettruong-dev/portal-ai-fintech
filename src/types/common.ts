@@ -1,16 +1,22 @@
 export interface BaseResponse<T> {
   statusCode: string
-  message: string
+  success: boolean
   data: T
+  message: string
+  timestamp: string
+  traceId: string
 }
 
 export interface BaseResponseWithPagination<T> {
-  statusCode: string
-  message: string
   data: {
-    items: T
+    items: T[]
     pagination: Pagination
   }
+  message: string
+  statusCode: number
+  success: boolean
+  timestamp: string
+  traceId: string
 }
 interface Pagination {
   total: number

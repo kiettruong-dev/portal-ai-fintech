@@ -27,7 +27,7 @@ export const findLabelByUrl = (menus: any, pathname: any) => {
   return null
 }
 
-export const renderNumericalOrder = (index: number, currentPage: number, pageSize: number) => {
+export const renderNumericalItem = (index: number, currentPage: number, pageSize: number) => {
   return (currentPage - 1) * pageSize + index + 1
 }
 

@@ -27,16 +27,19 @@ const StatusPurchase = ({ variant, status, upperCase, useColor, fontSize = 16 }:
   }
   const mappingStatusCommon = {
     [STATUS_PURCHASE.VERIFIED]: {
-      color: useColor ? '#52c41a' : 'success',
-      text: STATUS_VNAME[status]
+      color: useColor ? '#52c41a' : '#ecffda',
+      text: STATUS_VNAME[status],
+      textColor: '#389e0d'
     },
     [STATUS_PURCHASE.UNVERIFIED]: {
-      color: useColor ? '#faad14' : 'warning',
-      text: STATUS_VNAME[status]
+      color: useColor ? '#faad14' : '#fff7e6',
+      text: STATUS_VNAME[status],
+      textColor: '#faad14'
     },
     [STATUS_PURCHASE.BLOCKED]: {
-      color: useColor ? '#ff4d4f' : 'error',
-      text: STATUS_VNAME[status]
+      color: useColor ? '#ff4d4f' : '#ffccc7',
+      text: STATUS_VNAME[status],
+      textColor: '#cf1322'
     }
   }
   // -------------------------- STATE -------------------------
@@ -54,8 +57,16 @@ const StatusPurchase = ({ variant, status, upperCase, useColor, fontSize = 16 }:
     case 'tag':
       return (
         <Tag
-          style={{ fontSize: '16px', padding: '2px 6px', margin: 0 }}
-          bordered={true}
+          style={{
+            fontSize: '16px',
+            padding: '2px 6px',
+            margin: 0,
+            width: '100%',
+            textAlign: 'center',
+            borderRadius: '8px',
+            color: renderStatusCommon?.textColor
+          }}
+          bordered={false}
           color={renderStatusCommon?.color}
         >
           {renderStatusCommon?.text.toUpperCase()}

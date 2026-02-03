@@ -1,5 +1,5 @@
 export const DEFAULT_ERROR = 'Đã xảy ra lỗi. Vui lòng thử lại sau'
-export const DEFAULT_NULL = '-----------'
+export const DEFAULT_NULL = '---'
 export const FORMAT_DATE = 'HH:mm:ss - DD/MM/YYYY'
 export const DEFAULT_PAGE_SIZE = 10
 export const DEFAULT_PAGE = 1

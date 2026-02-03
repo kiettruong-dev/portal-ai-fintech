@@ -14,9 +14,10 @@ interface AuthMethodProp {
   upperCase?: boolean
   useColor?: boolean
   fontSize?: number
+  width?: string | number
 }
 const { Text } = Typography
-const AuthMethod = ({ variant, status, upperCase, useColor, fontSize = 16 }: AuthMethodProp) => {
+const AuthMethod = ({ variant, status, upperCase, useColor, fontSize = 16, width }: AuthMethodProp) => {
   // -------------------------- VAR ---------------------------
   const METHOD_VNAME: Record<string, string> = {
     [AUTH_METHOD.MANUAL]: 'Thủ công',
@@ -47,7 +48,7 @@ const AuthMethod = ({ variant, status, upperCase, useColor, fontSize = 16 }: Aut
     case 'tag':
       return (
         <Tag
-          style={{ fontSize: '16px', padding: '2px 6px', margin: 0, width: '100%', textAlign: 'center' }}
+          style={{ fontSize: '16px', padding: '2px 6px', margin: 0, width: width || '', textAlign: 'center' }}
           bordered={false}
           color={renderStatusCommon?.color}
         >

@@ -27,6 +27,7 @@ const Breadcrumb = ({ currentTitle, preTitle, router }: BreadcrumbProps) => {
 
   return (
     <BreadcrumbAnt
+      separator='>'
       items={[
         {
           title: (

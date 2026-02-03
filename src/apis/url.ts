@@ -22,5 +22,8 @@ export const API_URL = {
   //STATISTICAL
   STATISTICAL_REVENUE_SUMMARY: '/v1/statistical/revenue/summary',
   //CUSTOMER
-  CUSTOMER: '/v1/customers'
+  CUSTOMER: '/v1/customers',
+  DETAIL_CUSTOMER: '/v1/customers/:customerId',
+  LIST_ORDER_BY_CUSTOMER: '/v1/customers/:customerId/orders',
+  STATISTICAL_CUSTOMER_PURCHASE: '/v1/statistical/customers/:customerId/orders'
 }

@@ -1,7 +1,7 @@
 import { AuthMethod, StatusCustomer, StatusPurchase } from '@/components'
-import { DEFAULT_PAGE_SIZE, DEFAULT_PAGE_SIZE_OPTIONS, FORMAT_DATE, KEY_MODAL, ROUTES } from '@/constants'
+import { DEFAULT_PAGE_SIZE, DEFAULT_PAGE_SIZE_OPTIONS, FORMAT_DATE, ROUTES } from '@/constants'
 import { BreakPointContext } from '@/context'
-import { useCustomer, useModal } from '@/hooks'
+import { useCustomer } from '@/hooks'
 import type { CustomerItem } from '@/types'
 import { useSortText } from '@/utils'
 import { useQuery } from '@tanstack/react-query'
@@ -21,24 +21,15 @@ const CustomerTable = () => {
   const { isMobile } = use(BreakPointContext)
   // -------------------------- STATE -------------------------
   // -------------------------- HOOKS -------------------------
-  const { handleOpenModal } = useModal()
   // -------------------------- QUERIES -----------------------
   const { todoQuery, handleChangeParamsListCustomer, queryListCustomerParams } = useCustomer()
   const queryData = useQuery(todoQuery.listCustomer())
-  const data = queryData.data?.data.items || []
+  const data: CustomerItem[] = queryData.data?.data.items || []
   const loading = queryData.isLoading
   // -------------------------- FUNCTIONS ---------------------
   // -------------------------- EFFECTS -----------------------
   const handleDetail = (record: CustomerItem) => {
-    handleOpenModal({
-      type: KEY_MODAL.DETAIL_CUSTOMER,
-      title: 'Chi tiết khách hàng',
-      open: true,
-      propsModal: {
-        width: 600
-      },
-      data: record
-    })
+    navigate(ROUTES.PRIVATE.ADMIN.DETAIL_CUSTOMER.replace(':id', record.id))
   }
 
   const handlePaginate = (pagination: PaginationProps) => {
@@ -147,6 +138,11 @@ const CustomerTable = () => {
   return (
     <Table
       loading={loading}
+      rowKey={(record) => record.id}
+      className='label-table-center'
+      dataSource={data}
+      columns={columns}
+      scroll={{ x: 'max-content' }}
       pagination={{
         pageSize: queryListCustomerParams.data.pageSize || DEFAULT_PAGE_SIZE,
         showSizeChanger: true,
@@ -155,12 +151,7 @@ const CustomerTable = () => {
         total: queryData.data?.data.pagination.total || 0,
         current: queryListCustomerParams.data.page || 1
       }}
-      rowKey={(record) => record.id}
       onChange={(paginate) => handlePaginate(paginate)}
-      className='label-table-center'
-      dataSource={data}
-      columns={columns}
-      scroll={{ x: 'max-content' }}
     ></Table>
   )
 }

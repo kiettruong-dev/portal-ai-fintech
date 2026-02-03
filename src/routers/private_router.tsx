@@ -6,6 +6,7 @@ import ExchangeRatePage from '@/pages/05_Exchange_Rate/exchange_rate_page'
 import HistoryRefundPage from '@/pages/06_History_Refund/history_refund_page'
 import StatisticalPage from '@/pages/08_Statistical/statistical_page'
 import CustomersPage from '@/pages/09_Customers/customers_page'
+import CustomerDetailPage from '@/pages/10_Customer_Detail/customer_detail_page'
 
 export const ADMIN_ROUTER = [
   {
@@ -35,6 +36,10 @@ export const ADMIN_ROUTER = [
   {
     path: ROUTES.PRIVATE.ADMIN.CUSTOMER,
     element: <CustomersPage />
+  },
+  {
+    path: ROUTES.PRIVATE.ADMIN.DETAIL_CUSTOMER,
+    element: <CustomerDetailPage />
   }
 ]
 
