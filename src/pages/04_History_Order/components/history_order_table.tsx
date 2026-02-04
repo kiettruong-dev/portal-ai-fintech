@@ -1,6 +1,6 @@
 //node_modules
 import { useQuery } from '@tanstack/react-query'
-import { Table, Tooltip, Typography, type PaginationProps, type TableColumnsType } from 'antd'
+import { Button, Table, Tag, Tooltip, Typography, type PaginationProps, type TableColumnsType } from 'antd'
 import dayjs from 'dayjs'
 import { useTranslation } from 'react-i18next'
 import { BiDetail } from 'react-icons/bi'
@@ -8,29 +8,31 @@ import { BiDetail } from 'react-icons/bi'
 //hooks
 import { useOrder } from '@/hooks'
 //utils
-import { formatMoney, useSortText } from '@/utils'
+import { formatMoney, renderNumericalItem, useSortText } from '@/utils'
 //contexts
 //constants
-import { DEFAULT_PAGE_SIZE, FORMAT_DATE } from '@/constants'
+import { DEFAULT_PAGE_SIZE, FORMAT_DATE, ROUTES } from '@/constants'
 
 import type { Order } from '@/types'
 import { StatusOrder } from '@/components'
-import { Link } from 'react-router-dom'
 import { use } from 'react'
 import { BreakPointContext } from '@/context'
+import { useNavigate } from 'react-router-dom'
+import Link from 'antd/es/typography/Link'
 
 //styles
 const { Text } = Typography
 const HistoryOrderTable = () => {
   // -------------------------- VAR ---------------------------
-
+  const navigate = useNavigate()
   const { isMobile } = use(BreakPointContext)
   const { t } = useTranslation()
   // -------------------------- STATE -------------------------
   // -------------------------- HOOKS -------------------------
   const { todoQuery, handleChangeParamsListOrder, queryListOrderParams } = useOrder()
   const queryData = useQuery(todoQuery.listOrder())
-  const data = queryData.data?.data || []
+  const data = queryData.data?.data.items || []
+  const queryListOrderParamsData = queryListOrderParams.data
   // -------------------------- QUERIES -----------------------
   // -------------------------- FUNCTIONS ---------------------
   const handlePaginate = (pagination: PaginationProps) => {
@@ -40,13 +42,33 @@ const HistoryOrderTable = () => {
       pageSize: pagination.pageSize || DEFAULT_PAGE_SIZE
     })
   }
+  const handleDetail = (record: Order) => {
+    window.open(`/admin/orders/${record.id}`, '_blank')
+  }
+  const handleCustomerDetail = (customerId: string) => {
+    navigate(`${ROUTES.PRIVATE.ADMIN.DETAIL_CUSTOMER.replace(':id', customerId)}`)
+  }
   // -------------------------- EFFECTS -----------------------
   // -------------------------- RENDER ------------------------
   const columns: TableColumnsType<Order> = [
     {
+      title: 'STT',
+      width: 80,
+      align: 'center',
+      render: (_value, _record, index) => (
+        <Text>
+          {renderNumericalItem(
+            index,
+            Number(queryListOrderParamsData?.page),
+            Number(queryListOrderParamsData?.pageSize)
+          )}
+        </Text>
+      )
+    },
+    {
       title: 'Mã hoá đơn',
-      dataIndex: 'requestId',
-      key: 'requestId',
+      dataIndex: 'code',
+      key: 'code',
       width: 200,
       align: 'center',
       render: (text) => <Text copyable={{ text }}>{useSortText(text, 6, 6)}</Text>
@@ -59,58 +81,59 @@ const HistoryOrderTable = () => {
       render: (text) => <Text>{dayjs(text).format(FORMAT_DATE)}</Text>
     },
     {
-      title: 'Mô tả',
-      dataIndex: 'description',
-      key: 'description',
+      title: 'Phương thức',
+      dataIndex: 'paymentMethod',
+      key: 'paymentMethod',
+      width: 150,
+      align: 'center',
+      render: (value) => (
+        <Tag color='blue' bordered={false} style={{ fontSize: 16, padding: '2px 6px', margin: 0 }}>
+          {value.name}
+        </Tag>
+      )
+    },
+    {
+      title: 'Khách hàng',
+      dataIndex: 'customer',
+      key: 'customer',
       width: 180,
-      align: 'center'
+      align: 'left',
+      render: (value) => <Link onClick={() => handleCustomerDetail(value?.id)}>{value?.fullName}</Link>
+    },
+    {
+      title: 'Trạng thái',
+      dataIndex: 'status',
+      key: 'status',
+      width: 200,
+      align: 'center' as const,
+      fixed: isMobile ? false : 'right',
+      render: (value) => <StatusOrder variant='tag2' status={value} />
     },
     {
       title: 'Tổng tiền',
       dataIndex: 'totalAmount',
       key: 'totalAmount',
-      width: 120,
-      align: 'center',
+      width: 180,
+      align: 'right',
       render: (text, record) => (
         <Text>
           {formatMoney(text, 0, 18)} {record.currency}
         </Text>
       )
     },
+    {
+      title: 'Phí',
+      dataIndex: 'feeAmount',
+      key: 'feeAmount',
+      width: 120,
+      align: 'right',
+      render: (value, record) => (
+        <Text>
+          {value} {record.currency}
+        </Text>
+      )
+    },
 
-    {
-      title: 'Cổng thanh toán',
-      dataIndex: 'paymentConfig',
-      key: 'paymentConfig',
-      width: 150,
-      align: 'center',
-      render: (value) => <Text>{value?.name}</Text>
-    },
-    {
-      title: 'Phương thức thanh toán',
-      dataIndex: 'paymentConfig',
-      key: 'paymentConfig',
-      width: 150,
-      align: 'center',
-      render: (value) => <Text>{value?.method}</Text>
-    },
-    {
-      title: 'Loại tiền',
-      dataIndex: 'paymentConfig',
-      key: 'paymentConfig',
-      width: 150,
-      align: 'center',
-      render: (value) => <Text>{value?.currency}</Text>
-    },
-    {
-      title: t('common.status'),
-      dataIndex: 'status',
-      key: 'status',
-      width: 200,
-      align: 'center' as const,
-      fixed: isMobile ? false : 'right',
-      render: (text) => <StatusOrder useColor upperCase status={text} variant='text'></StatusOrder>
-    },
     {
       title: t('common.action'),
       key: 'action',
@@ -120,9 +143,7 @@ const HistoryOrderTable = () => {
       render: (_, record: Order) => {
         return (
           <Tooltip placement='top' title={t('common.tooltip.detail')}>
-            <Link to={`/order/${record.id}`}>
-              <BiDetail size={22} />
-            </Link>
+            <Button onClick={() => handleDetail(record)} type='text' icon={<BiDetail size={22} />} />
           </Tooltip>
         )
       }
@@ -137,7 +158,7 @@ const HistoryOrderTable = () => {
         showSizeChanger: true,
         pageSizeOptions: ['10', '20', '50', '100'],
         showTotal: (total) => `${t('common.paginate.total')} ${total} hóa đơn`,
-        total: queryData.data?.total || 0,
+        total: queryData.data?.data.pagination.total || 0,
         current: queryListOrderParams.data.page || 1
       }}
       loading={queryData.isLoading}

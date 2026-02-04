@@ -60,7 +60,7 @@ const CustomerDetailStatistics = ({ customerId }: { customerId: string }) => {
         <Col span={8}>
           <ModuleItem
             title='Đơn Hàng Gần Nhất'
-            valueSuccess={statistics?.lastOrder.totalAmount || 0}
+            valueSuccess={statistics?.lastOrder?.totalAmount || 0}
             subTitleSuccess='Hoàn thành'
             subTitlePending='Chờ xử lý'
             colorIconBg='#fff7e6'
@@ -69,10 +69,12 @@ const CustomerDetailStatistics = ({ customerId }: { customerId: string }) => {
             suffix={'$'}
             mode='single'
             subTitleSingle={
-              <Text type='secondary'>
-                Mã hoá đơn: {statistics?.lastOrder.code} - Ngày tạo:
-                {dayjs(statistics?.lastOrder.createdAt).format('DD/MM/YYYY')}
-              </Text>
+              statistics?.lastOrder && (
+                <Text type='secondary'>
+                  Mã hoá đơn: {statistics?.lastOrder?.code} - Ngày tạo:
+                  {dayjs(statistics?.lastOrder?.createdAt).format('DD/MM/YYYY')}
+                </Text>
+              )
             }
           />
         </Col>

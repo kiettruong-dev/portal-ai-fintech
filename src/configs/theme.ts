@@ -37,9 +37,9 @@ export const theme: ThemeConfig = {
       inkBarColor: '#389e0d'
     },
     DatePicker: {
-      activeBorderColor: '#ec8d4e',
-      hoverBorderColor: '#ec8d4e',
-      colorPrimary: '#ec8d4e',
+      activeBorderColor: '#389e0d',
+      hoverBorderColor: '#389e0d',
+      colorPrimary: '#389e0d',
       cellHoverWithRangeBg: '#fff7f2',
       cellActiveWithRangeBg: '#fff7f2'
     },

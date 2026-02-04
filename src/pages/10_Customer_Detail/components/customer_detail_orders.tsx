@@ -130,13 +130,6 @@ const CustomerDetailOrders = ({ customerId }: { customerId: string }) => {
             <Tooltip placement='top' title={'Xem chi tiết đơn hàng'}>
               <Button onClick={() => handleDetail(record)} type='text' icon={<BiDetail size={22} />} />
             </Tooltip>
-            {/* <Tooltip placement='top' title={'Lịch sử mua hàng'}>
-              <Button
-                onClick={() => navigate(`${ROUTES.PRIVATE.ADMIN.ROOT_ADMIN}?email=${record.email}`)}
-                type='text'
-                icon={<GoHistory size={22} />}
-              />
-            </Tooltip> */}
           </Flex>
         )
       }
@@ -167,7 +160,7 @@ const CustomerDetailOrders = ({ customerId }: { customerId: string }) => {
             placeholder='Chọn trạng thái đơn hàng'
             options={optionStatus}
             onChange={(value) =>
-              handleChangeParamsListOrderByCustomer({ ...queryListOrderByCustomerParams.data, status: value })
+              handleChangeParamsListOrderByCustomer({ ...queryListOrderByCustomerParams.data, status: value, page: 1 })
             }
           />
         </Col>

@@ -80,7 +80,7 @@ const CustomerTable = () => {
       key: 'authMethod',
       width: 180,
       align: 'center',
-      render: (text) => <AuthMethod variant='tag' status={text} useColor={false} upperCase />
+      render: (text) => <AuthMethod width={'100%'} variant='tag' status={text} useColor={false} upperCase />
     },
     {
       title: 'Ngày đăng ký',

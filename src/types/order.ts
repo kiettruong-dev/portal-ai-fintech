@@ -1,5 +1,4 @@
 import type { BaseResponse, BaseResponseWithPagination, PaginatedRequest } from './common'
-import type { PaymentConfigItem } from './payment_config'
 
 export interface FilterOrderList extends PaginatedRequest {
   from?: string | null
@@ -11,38 +10,39 @@ export interface FilterOrderList extends PaginatedRequest {
   paymentGateway?: string | null
 }
 export interface Order {
-  id: number
-  customerId: string
+  code: string
   createdAt: string
-  updatedAt: string
-  totalAmount: number
-  description: string
-  status: string
   currency: string
-  paymentMethod: string
-  paymentConfig: Pick<PaymentConfigItem, 'currency' | 'method' | 'name'>
-  paymentUrl: string
-  paymentId: string
+  customer: {
+    code: string
+    fullName: string
+    id: string
+  }
+  description: string
   expiredTime: string
-  requestId: string
-  gpayTransId: string | null
-  originalAmount: number | null
   feeAmount: number
-  chainId: number | null
-  txHash: string | null
-  metadata: any | null
+  id: number
+  orderItems: OrderItems[]
+  originalAmount: number
+  paymentMethod: {
+    currency: string
+    method: string
+    name: string
+  }
+  status: string
+  totalAmount: number
 }
 export interface OrderItems {
-  id: number
-  orderId: number
   bundle: string
-  quantity: number
-  price: number
-  description: string
   createdAt: string
+  description: string
+  id: number
+  metadata: null
+  orderId: number
+  orderReference: null
+  price: number
+  quantity: number
   updatedAt: string
-  orderReference: any | null
-  metadata: any | null
 }
 
 export type OrderDetailItem = Order & {
@@ -61,4 +61,4 @@ export type OrderDetailItem = Order & {
   }
 }
 export type OrderDetailResponse = BaseResponse<OrderDetailItem>
-export type OrderListResponse = BaseResponseWithPagination<Order[]>
+export type OrderListResponse = BaseResponseWithPagination<Order>
