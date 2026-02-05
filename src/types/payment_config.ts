@@ -55,4 +55,4 @@ export type PaymentConfigResponse = BaseResponse<{
   currency: string
 }>
 
-export type PaymentConfigListResponse = BaseResponseWithPagination<PaymentConfigItem[]>
+export type PaymentConfigListResponse = BaseResponseWithPagination<PaymentConfigItem>

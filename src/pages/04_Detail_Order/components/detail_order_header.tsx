@@ -27,10 +27,16 @@ const DetailOrderHeader = () => {
   return (
     <Flex vertical gap={8}>
       <Flex vertical={isMobile} gap={8} className='w-full' justify='space-between'>
-        <Title level={4} copyable={{ text: data?.requestId }}>
-          Mã đơn hàng: {data?.requestId}
+        <Title level={4} copyable={{ text: data?.code }}>
+          Mã đơn hàng: {data?.code}
         </Title>
-        <StatusOrder status={data?.status as string} useColor upperCase variant={isMobile ? 'text' : 'tag2'} />
+        <StatusOrder
+          width={'fit-content'}
+          status={data?.status as string}
+          useColor
+          upperCase
+          variant={isMobile ? 'text' : 'tag2'}
+        />
       </Flex>
       <Text>Ngày tạo: {dayjs(data?.createdAt).format(FORMAT_DATE)}</Text>
     </Flex>

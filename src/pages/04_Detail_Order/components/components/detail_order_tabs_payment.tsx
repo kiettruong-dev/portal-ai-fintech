@@ -25,7 +25,7 @@ const DetailOrderTabsPayment = () => {
   // -------------------------- MAIN --------------------------
 
   return (
-    <Row>
+    <Row gutter={[16, 8]}>
       <Col span={14}>
         <Text>Tổng tạm tính</Text>
       </Col>

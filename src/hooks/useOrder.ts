@@ -46,6 +46,12 @@ export const useOrder = () => {
       queryFn: () => apiOrder.detailOrder(id as string),
       placeholderData: keepPreviousData,
       enabled: !!id
+    }),
+    historyStatusOrder: () => ({
+      queryKey: [KEY_QUERY.HISTORY_STATUS_ORDER, id],
+      queryFn: () => apiOrder.historyStatusOrder(id as string),
+      placeholderData: keepPreviousData,
+      enabled: !!id
     })
   }
 

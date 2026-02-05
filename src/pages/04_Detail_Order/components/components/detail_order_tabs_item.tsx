@@ -12,6 +12,7 @@ import { formatMoney } from '@/utils'
 import { Flex, Table, Typography, type TableColumnsType } from 'antd'
 import { use } from 'react'
 import { useTranslation } from 'react-i18next'
+import { MdOutlineSimCard } from 'react-icons/md'
 
 //styles
 const { Text } = Typography
@@ -36,11 +37,14 @@ const DetailOrderTabsItems = () => {
       key: 'symbol',
       fixed: 'left',
       render: (value, data) => (
-        <Flex vertical>
-          <Text strong>{value}</Text>
-          <Text style={{ fontSize: 13 }} type='secondary'>
-            {data.description}
-          </Text>
+        <Flex gap={8} align='center'>
+          <MdOutlineSimCard size={32} />
+          <Flex vertical>
+            <Text strong>{value}</Text>
+            <Text style={{ fontSize: 13 }} type='secondary'>
+              {data.description}
+            </Text>
+          </Flex>
         </Flex>
       )
     },

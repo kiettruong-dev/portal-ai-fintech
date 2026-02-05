@@ -14,9 +14,10 @@ interface StatusCommonProp {
   upperCase?: boolean
   useColor?: boolean
   fontSize?: number
+  width?: string | number
 }
 const { Text } = Typography
-const StatusOrder = ({ variant, status, upperCase, useColor, fontSize = 16 }: StatusCommonProp) => {
+const StatusOrder = ({ variant, status, upperCase, useColor, fontSize = 16, width = '100%' }: StatusCommonProp) => {
   // -------------------------- VAR ---------------------------
 
   const mappingStatusCommon = {
@@ -148,7 +149,7 @@ const StatusOrder = ({ variant, status, upperCase, useColor, fontSize = 16 }: St
             fontSize: '16px',
             padding: '2px 6px',
             margin: 0,
-            width: '100%',
+            width: width,
             textAlign: 'center',
             borderRadius: '8px'
           }}

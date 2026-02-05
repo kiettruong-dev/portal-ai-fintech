@@ -28,7 +28,7 @@ const PaymentConfigTable = () => {
   const { todoQuery, handleChangeParamsListPaymentConfig, queryListPaymentConfigParams, mutationUpdate } =
     usePaymentConfig()
   const dataQuery = useQuery(todoQuery.listPaymentConfig())
-  const data = dataQuery.data?.data || []
+  const data = dataQuery.data?.data.items || []
   // -------------------------- QUERIES -----------------------
   // -------------------------- FUNCTIONS ---------------------
   const handleUpdateStatus = (variant: 'status' | 'statusFee', record: PaymentConfigItem) => {
@@ -197,7 +197,7 @@ const PaymentConfigTable = () => {
         showSizeChanger: true,
         pageSizeOptions: ['10', '20', '50', '100'],
         showTotal: (total) => `${t('common.paginate.total')} ${total} cấu hình`,
-        total: dataQuery.data?.total || 0,
+        total: dataQuery.data?.data.pagination.total || 0,
         current: queryListPaymentConfigParams.data.page || 1
       }}
       loading={dataQuery.isLoading}

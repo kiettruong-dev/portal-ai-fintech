@@ -1,7 +1,7 @@
 //node_modules
 import { use } from 'react'
 import { useQuery } from '@tanstack/react-query'
-import { Col, Row } from 'antd'
+import { Col, Flex, Row } from 'antd'
 //components
 import DetailOrderTabs from './components/detail_order_tabs'
 import DetailOrderCustomer from './components/detail_order_customer'
@@ -14,9 +14,11 @@ import { useOrder } from '@/hooks'
 import { DataOrderContext } from '@/context'
 //constants
 import type { OrderDetailItem } from '@/types'
-import { STATUS_ORDER } from '@/constants'
+import { ROUTES, STATUS_ORDER } from '@/constants'
 //styles
 import { Wrapper } from './styled'
+import DetailOrderActivity from './components/detail_order_activity'
+import { Breadcrumb } from '@/components'
 const DetailOrderPage = () => {
   // -------------------------- VAR ---------------------------
   const { setDataOrder } = use(DataOrderContext)
@@ -34,26 +36,40 @@ const DetailOrderPage = () => {
   // -------------------------- MAIN --------------------------
 
   return (
-    <Row gutter={[24, 16]}>
-      <Col xs={24} lg={16}>
-        <Wrapper gap={16}>
-          <DetailOrderHeader />
-          <DetailOrderTabs />
-        </Wrapper>
-      </Col>
-      <Col xs={24} lg={8}>
-        <Row gutter={[16, 26]}>
-          <Col span={24}>
-            <DetailOrderCustomer />
-          </Col>
-          {data?.status === STATUS_ORDER.ORDER_BUY_ESIM_FAILED && (
+    <Flex vertical gap={16}>
+      <Breadcrumb
+        currentTitle={data?.code || 'Chi Tiết Đơn Hàng'}
+        preTitle='Danh Sách Đơn Hàng'
+        router={`${ROUTES.PRIVATE.ADMIN.ROOT_ADMIN}`}
+      />
+      <Row gutter={[24, 24]}>
+        <Col xs={24} lg={18}>
+          <Row gutter={[24, 24]}>
             <Col span={24}>
-              <DetailOrderRefund />
+              <Wrapper gap={16}>
+                <DetailOrderHeader />
+                <DetailOrderTabs />
+              </Wrapper>
             </Col>
-          )}
-        </Row>
-      </Col>
-    </Row>
+            <Col span={24}>
+              <DetailOrderCustomer />
+            </Col>
+          </Row>
+        </Col>
+        <Col xs={24} lg={6}>
+          <Row gutter={[24, 24]}>
+            <Col span={24}>
+              <DetailOrderActivity />
+            </Col>
+            {data?.status === STATUS_ORDER.ORDER_PAYMENT_SUCCESS && (
+              <Col span={24}>
+                <DetailOrderRefund />
+              </Col>
+            )}
+          </Row>
+        </Col>
+      </Row>
+    </Flex>
   )
 }
 

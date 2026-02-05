@@ -30,7 +30,7 @@ const DetailOrderRefund = () => {
         width: 500
       },
       data: {
-        method: dataOrder?.paymentConfig.name
+        method: dataOrder?.paymentMethod.name
       }
     })
   }

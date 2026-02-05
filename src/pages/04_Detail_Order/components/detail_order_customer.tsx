@@ -5,59 +5,87 @@
 //contexts
 //constants
 
-import { Col, Divider, Row, Tooltip, Typography } from 'antd'
+import { Button, Col, Divider, Flex, Row, Tooltip, Typography } from 'antd'
 import { Wrapper } from '../styled'
 import { DataOrderContext } from '@/context'
 import { use } from 'react'
+import { VscLinkExternal } from 'react-icons/vsc'
+import { useNavigate } from 'react-router-dom'
+import { ROUTES } from '@/constants'
 
 //styles
 const { Text, Title } = Typography
 const DetailOrderCustomer = () => {
   // -------------------------- VAR ---------------------------
+  const navigate = useNavigate()
   const { dataOrder: data } = use(DataOrderContext)
   // -------------------------- STATE -------------------------
   // -------------------------- HOOKS -------------------------
   // -------------------------- QUERIES -----------------------
   // -------------------------- FUNCTIONS ---------------------
+  const handleViewCustomerDetail = () => {
+    navigate(`${ROUTES.PRIVATE.ADMIN.DETAIL_CUSTOMER.replace(':id', data?.customer.id.toString() || '')}`)
+  }
   // -------------------------- EFFECTS -----------------------
   // -------------------------- RENDER ------------------------
   // -------------------------- MAIN --------------------------
 
   return (
     <Wrapper>
-      <Title level={4}>Thông tin khách hàng</Title>
-      <Row gutter={[16, 16]} style={{ marginTop: 16 }} align='middle'>
-        <Col span={12}>Họ và Tên</Col>
-        <Col span={12} style={{ textAlign: 'right' }}>
-          <Text>
-            {data?.customer.firstName} {data?.customer.lastName}
-          </Text>
+      <Flex justify='space-between' align='center'>
+        <Title level={4} className='m-0'>
+          Thông tin khách hàng
+        </Title>
+        <Tooltip title='Xem chi tiết khách hàng'>
+          <Button onClick={handleViewCustomerDetail} type='text' icon={<VscLinkExternal />}></Button>
+        </Tooltip>
+      </Flex>
+      <Row gutter={[32, 16]} style={{ marginTop: 16 }} align='top'>
+        <Col span={12}>
+          <Row gutter={[16, 16]}>
+            <Col span={12}>Họ và Tên:</Col>
+            <Col span={12} style={{ textAlign: 'right' }}>
+              <Text>{data?.customer.fullName}</Text>
+            </Col>
+            <Divider className='m-0' />
+            <Col span={8}>Email:</Col>
+            <Col span={16} style={{ textAlign: 'right' }}>
+              <Tooltip title={data?.customer.email}>
+                <Text copyable={data?.customer.email ? { text: data?.customer.email } : false}>
+                  {data?.customer.email}
+                </Text>
+              </Tooltip>
+            </Col>
+            <Divider className='m-0' />
+            <Col span={8}>Số điện thoại:</Col>
+            <Col span={16} style={{ textAlign: 'right' }}>
+              <Text copyable={data?.customer.phone ? { text: data?.customer.phone } : false}>
+                {data?.customer.phone}
+              </Text>
+            </Col>
+          </Row>
         </Col>
-        <Divider className='m-0' />
-        <Col span={8}>Email</Col>
-        <Col span={16} style={{ textAlign: 'right' }}>
-          <Tooltip title={data?.customer.email}>
-            <Text copyable={data?.customer.email ? { text: data?.customer.email } : false}>{data?.customer.email}</Text>
-          </Tooltip>
-        </Col>
-        <Divider className='m-0' />
-        <Col span={8}>Số điện thoại</Col>
-        <Col span={16} style={{ textAlign: 'right' }}>
-          <Text copyable={data?.customer.phone ? { text: data?.customer.phone } : false}>{data?.customer.phone}</Text>
-        </Col>
-        <Divider className='m-0' />
-        <Col span={12}>Quốc gia</Col>
-        <Col span={12} style={{ textAlign: 'right' }}>
-          <Text>{data?.customer.country}</Text>
-        </Col>
-        <Divider className='m-0' />
-        <Col span={8}>Địa chỉ</Col>
-        <Col span={16} style={{ textAlign: 'right' }}>
-          <Tooltip title={data?.customer.address}>
-            <Text copyable={data?.customer.address ? { text: data?.customer.address } : false}>
-              {data?.customer.address}
-            </Text>
-          </Tooltip>
+        <Col span={12}>
+          <Row gutter={[16, 16]}>
+            <Col span={12}>Mã Khách Hàng:</Col>
+            <Col span={12} style={{ textAlign: 'right' }}>
+              <Text copyable>{data?.customer.code}</Text>
+            </Col>
+            <Divider className='m-0' />
+            <Col span={12}>Quốc gia:</Col>
+            <Col span={12} style={{ textAlign: 'right' }}>
+              <Text>{data?.customer.country}</Text>
+            </Col>
+            <Divider className='m-0' />
+            <Col span={8}>Địa chỉ:</Col>
+            <Col span={16} style={{ textAlign: 'right' }}>
+              <Tooltip title={data?.customer.address}>
+                <Text copyable={data?.customer.address ? { text: data?.customer.address } : false}>
+                  {data?.customer.address}
+                </Text>
+              </Tooltip>
+            </Col>
+          </Row>
         </Col>
       </Row>
     </Wrapper>

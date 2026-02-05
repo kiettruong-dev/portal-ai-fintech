@@ -39,7 +39,7 @@ const DetailOrderTabs = () => {
     },
     {
       key: '3',
-      label: <Title level={4}>Thông tin thêm</Title>,
+      label: <Title level={4}>Thông tin giao dịch</Title>,
       children: <DetailOrderTabsOther />,
       style: panelStyle
     }

@@ -43,7 +43,7 @@ const HistoryOrderTable = () => {
     })
   }
   const handleDetail = (record: Order) => {
-    window.open(`/admin/orders/${record.id}`, '_blank')
+    navigate(ROUTES.PRIVATE.ADMIN.DETAIL_ORDER.replace(':id', record.id.toString()))
   }
   const handleCustomerDetail = (customerId: string) => {
     navigate(`${ROUTES.PRIVATE.ADMIN.DETAIL_CUSTOMER.replace(':id', customerId)}`)

@@ -31,6 +31,8 @@ export interface Order {
   }
   status: string
   totalAmount: number
+  paymentId: string | null
+  providerTransactionId: string | null
 }
 export interface OrderItems {
   bundle: string
@@ -60,5 +62,16 @@ export type OrderDetailItem = Order & {
     updatedAt: string
   }
 }
+
+export interface HistoryStatusOrder {
+  createdAt: string
+  fromStatus: null | string
+  id: string
+  note: string
+  orderId: number
+  source: string
+  toStatus: string
+}
 export type OrderDetailResponse = BaseResponse<OrderDetailItem>
 export type OrderListResponse = BaseResponseWithPagination<Order>
+export type HistoryStatusOrderResponse = BaseResponse<HistoryStatusOrder[]>
