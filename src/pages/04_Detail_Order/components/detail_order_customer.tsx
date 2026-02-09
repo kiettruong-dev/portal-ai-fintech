@@ -41,8 +41,17 @@ const DetailOrderCustomer = () => {
         </Tooltip>
       </Flex>
       <Row gutter={[32, 16]} style={{ marginTop: 16 }} align='top'>
-        <Col span={12}>
+        <Col span={24}>
           <Row gutter={[16, 16]}>
+            <Col span={12}>Mã Khách Hàng:</Col>
+            <Col span={12} style={{ textAlign: 'right' }}>
+              <Tooltip title={data?.customer.code}>
+                <Text style={{ minWidth: 100 }} ellipsis copyable={{ text: data?.customer.code || '' }}>
+                  {data?.customer.code}
+                </Text>
+              </Tooltip>
+            </Col>
+            <Divider className='m-0' />
             <Col span={12}>Họ và Tên:</Col>
             <Col span={12} style={{ textAlign: 'right' }}>
               <Text>{data?.customer.fullName}</Text>
@@ -50,9 +59,9 @@ const DetailOrderCustomer = () => {
             <Divider className='m-0' />
             <Col span={8}>Email:</Col>
             <Col span={16} style={{ textAlign: 'right' }}>
-              <Tooltip title={data?.customer.email}>
-                <Text copyable={data?.customer.email ? { text: data?.customer.email } : false}>
-                  {data?.customer.email}
+              <Tooltip title={data?.customer.user.email}>
+                <Text ellipsis copyable={data?.customer.user.email ? { text: data?.customer.user.email } : false}>
+                  {data?.customer.user.email}
                 </Text>
               </Tooltip>
             </Col>
@@ -63,19 +72,6 @@ const DetailOrderCustomer = () => {
                 {data?.customer.phone}
               </Text>
             </Col>
-          </Row>
-        </Col>
-        <Col span={12}>
-          <Row gutter={[16, 16]}>
-            <Col span={12}>Mã Khách Hàng:</Col>
-            <Col span={12} style={{ textAlign: 'right' }}>
-              <Text copyable>{data?.customer.code}</Text>
-            </Col>
-            <Divider className='m-0' />
-            <Col span={12}>Quốc gia:</Col>
-            <Col span={12} style={{ textAlign: 'right' }}>
-              <Text>{data?.customer.country}</Text>
-            </Col>
             <Divider className='m-0' />
             <Col span={8}>Địa chỉ:</Col>
             <Col span={16} style={{ textAlign: 'right' }}>
@@ -85,7 +81,15 @@ const DetailOrderCustomer = () => {
                 </Text>
               </Tooltip>
             </Col>
+            <Divider className='m-0' />
+            <Col span={12}>Quốc gia:</Col>
+            <Col span={12} style={{ textAlign: 'right' }}>
+              <Text>{data?.customer.country}</Text>
+            </Col>
           </Row>
+        </Col>
+        <Col span={24}>
+          <Row gutter={[16, 16]}></Row>
         </Col>
       </Row>
     </Wrapper>

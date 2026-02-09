@@ -43,7 +43,7 @@ const DetailOrderPage = () => {
         router={`${ROUTES.PRIVATE.ADMIN.ROOT_ADMIN}`}
       />
       <Row gutter={[24, 24]}>
-        <Col xs={24} lg={18}>
+        <Col xs={24} md={15} xl={15}>
           <Row gutter={[24, 24]}>
             <Col span={24}>
               <Wrapper gap={16}>
@@ -51,13 +51,13 @@ const DetailOrderPage = () => {
                 <DetailOrderTabs />
               </Wrapper>
             </Col>
+          </Row>
+        </Col>
+        <Col xs={24} md={9} xl={9}>
+          <Row gutter={[24, 24]}>
             <Col span={24}>
               <DetailOrderCustomer />
             </Col>
-          </Row>
-        </Col>
-        <Col xs={24} lg={6}>
-          <Row gutter={[24, 24]}>
             <Col span={24}>
               <DetailOrderActivity />
             </Col>

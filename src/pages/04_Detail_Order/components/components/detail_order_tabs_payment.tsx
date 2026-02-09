@@ -34,7 +34,7 @@ const DetailOrderTabsPayment = () => {
       </Col>
       <Col span={6} style={{ textAlign: 'right' }}>
         <Text>
-          {formatMoney(data?.originalAmount || 0, 0, 18)} {data?.currency}
+          {formatMoney(data?.originalAmount.toFixed(2) || 0, 0, 18)} {data?.currency}
         </Text>
       </Col>
       <Divider style={{ margin: '8px 0' }} />
@@ -52,7 +52,7 @@ const DetailOrderTabsPayment = () => {
       </Col>
       <Col span={10} style={{ textAlign: 'right' }}>
         <Text strong>
-          {formatMoney(data?.totalAmount || 0, 0, 18)} {data?.currency}
+          {formatMoney(data?.totalAmount.toFixed(2) || 0, 0, 18)} {data?.currency}
         </Text>
       </Col>
     </Row>

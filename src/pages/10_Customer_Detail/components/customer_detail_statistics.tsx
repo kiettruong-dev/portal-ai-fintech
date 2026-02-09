@@ -47,8 +47,8 @@ const CustomerDetailStatistics = ({ customerId }: { customerId: string }) => {
         <Col span={8}>
           <ModuleItem
             title='Tổng Giá Trị Đơn Hàng'
-            valueSuccess={statistics?.totalAmountOrdersSuccess || 0}
-            valuePending={statistics?.totalAmountOrdersPending || 0}
+            valueSuccess={Number(statistics?.totalAmountOrdersSuccess.toFixed(2)) || 0}
+            valuePending={Number(statistics?.totalAmountOrdersPending.toFixed(2)) || 0}
             subTitleSuccess='Đã thanh toán'
             subTitlePending='Chưa thanh toán'
             colorIconBg='#f3ffe7'
@@ -60,7 +60,7 @@ const CustomerDetailStatistics = ({ customerId }: { customerId: string }) => {
         <Col span={8}>
           <ModuleItem
             title='Đơn Hàng Gần Nhất'
-            valueSuccess={statistics?.lastOrder?.totalAmount || 0}
+            valueSuccess={Number(statistics?.lastOrder?.totalAmount.toFixed(2)) || 0}
             subTitleSuccess='Hoàn thành'
             subTitlePending='Chờ xử lý'
             colorIconBg='#fff7e6'

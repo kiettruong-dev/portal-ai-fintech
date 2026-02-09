@@ -51,7 +51,9 @@ export type OrderDetailItem = Order & {
   orderItems: OrderItems[]
   customer: {
     id: string
-    email: string
+    user: {
+      email: string
+    }
     firstName: string
     lastName: string
     country: string

@@ -1,20 +1,21 @@
 //node_modules
+import { Spin, Steps, Tooltip } from 'antd'
+import Text from 'antd/es/typography/Text'
+import { MdOutlineEmail, MdOutlinePayments, MdOutlineSimCard } from 'react-icons/md'
+import { AiOutlineFileDone } from 'react-icons/ai'
+import { useQuery } from '@tanstack/react-query'
 //components
 //hooks
+import { useOrder } from '@/hooks'
 //utils
 //contexts
 //constants
-
-import { Spin, Steps } from 'antd'
-import { Wrapper } from '../styled'
-import { CiMail } from 'react-icons/ci'
-import { AiOutlineUser, AiOutlineSolution, AiOutlineSmile, AiOutlineFileDone } from 'react-icons/ai'
-import { useOrder } from '@/hooks'
-import { useQuery } from '@tanstack/react-query'
-import { STATUS_ORDER, STATUS_ORDER_VNAME } from '@/constants'
+import { DEFAULT_NULL, FORMAT_DATE, STATUS_ORDER } from '@/constants'
 import type { HistoryStatusOrder } from '@/types'
-import { MdOutlineEmail, MdOutlinePayments, MdOutlineSimCard } from 'react-icons/md'
 //styles
+import { Wrapper } from '../styled'
+import dayjs from 'dayjs'
+import Title from 'antd/es/typography/Title'
 
 const DetailOrderActivity = () => {
   // -------------------------- VAR ---------------------------
@@ -24,6 +25,8 @@ const DetailOrderActivity = () => {
       key: 'CREATED',
       title: 'Tạo đơn hàng',
       statusesSuccess: [STATUS_ORDER.ORDER_PENDING_PAYMENT],
+      statusesFailed: [],
+      statusesProgress: [],
       icons: <AiOutlineFileDone />
     },
 
@@ -40,6 +43,7 @@ const DetailOrderActivity = () => {
       title: 'Mua eSIM',
       statusesSuccess: [STATUS_ORDER.ORDER_BUY_ESIM_SUCCESS],
       statusesFailed: [STATUS_ORDER.ORDER_BUY_ESIM_FAILED],
+      statusesProgress: [],
       icons: <MdOutlineSimCard />
     },
     {
@@ -47,6 +51,7 @@ const DetailOrderActivity = () => {
       title: 'Gửi eSIM',
       statusesSuccess: [STATUS_ORDER.ORDER_DELIVERED],
       statusesFailed: [STATUS_ORDER.ORDER_DELIVERED_FAILED],
+      statusesProgress: [],
       icons: <MdOutlineEmail />
     }
   ]
@@ -80,21 +85,46 @@ const DetailOrderActivity = () => {
     }
     return 'wait'
   }
+  const getDataHistoriesMatchStep = (historiesData: HistoryStatusOrder[], STEPS: (typeof STEPS_ORDER)[number]) => {
+    const allStatus = [...STEPS.statusesSuccess, ...STEPS.statusesFailed, ...STEPS.statusesProgress]
+
+    const matchStatus = historiesData
+      .filter((history) => allStatus.includes(history.toStatus))
+      .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
+
+    if (!matchStatus[0]) {
+      return {
+        createdAt: undefined,
+        note: undefined
+      }
+    }
+    return {
+      createdAt: matchStatus[0].createdAt,
+      note: matchStatus[0].note
+    }
+  }
   // -------------------------- EFFECTS -----------------------
   // -------------------------- RENDER ------------------------
   const currentStep = data && data.length > 0 ? data[data.length - 1].toStatus : undefined
   const itemStatusOrder = STEPS_ORDER?.map((item) => {
+    const meta = getDataHistoriesMatchStep(data || [], item)
     return {
       title: item.title,
       status: handleStatusSteps(currentStep, data || [], item) as 'wait' | 'process' | 'finish' | 'error',
-      icon: handleStatusSteps(currentStep, data || [], item) === 'process' ? <Spin /> : item.icons
+      icon: handleStatusSteps(currentStep, data || [], item) === 'process' ? <Spin /> : item.icons,
+      description: (
+        <Tooltip title={meta.note}>
+          <Text type='secondary'>{meta.createdAt ? dayjs(meta.createdAt).format(FORMAT_DATE) : DEFAULT_NULL}</Text>
+        </Tooltip>
+      )
     }
   })
 
   // -------------------------- MAIN --------------------------
 
   return (
-    <Wrapper>
+    <Wrapper gap={16}>
+      <Title level={4}>Hoạt động đơn hàng</Title>
       <Steps direction='vertical' items={itemStatusOrder || []} />
     </Wrapper>
   )
