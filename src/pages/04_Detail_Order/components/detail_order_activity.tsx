@@ -16,6 +16,7 @@ import type { HistoryStatusOrder } from '@/types'
 import { Wrapper } from '../styled'
 import dayjs from 'dayjs'
 import Title from 'antd/es/typography/Title'
+import { RiRefund2Line } from 'react-icons/ri'
 
 const DetailOrderActivity = () => {
   // -------------------------- VAR ---------------------------
@@ -53,6 +54,14 @@ const DetailOrderActivity = () => {
       statusesFailed: [STATUS_ORDER.ORDER_DELIVERED_FAILED],
       statusesProgress: [],
       icons: <MdOutlineEmail />
+    },
+    {
+      key: 'REFUND',
+      title: 'Hoàn tiền',
+      statusesSuccess: [STATUS_ORDER.ORDER_REFUND_SUCCESS],
+      statusesFailed: [STATUS_ORDER.ORDER_REFUND_FAILED],
+      statusesProgress: [STATUS_ORDER.ORDER_REFUND_PROCESSING],
+      icons: <RiRefund2Line />
     }
   ]
   // -------------------------- STATE -------------------------
@@ -77,7 +86,10 @@ const DetailOrderActivity = () => {
     ) {
       return 'finish'
     }
-    if (step.statusesFailed && step.statusesFailed.includes(currentStatus)) {
+    if (
+      (step.statusesFailed && step.statusesFailed.includes(currentStatus)) ||
+      histories.some((history) => step.statusesFailed.includes(history.toStatus))
+    ) {
       return 'error'
     }
     if (step.statusesProgress && step.statusesProgress.includes(currentStatus)) {

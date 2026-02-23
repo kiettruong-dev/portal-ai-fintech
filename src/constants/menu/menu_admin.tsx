@@ -5,7 +5,7 @@ import { ROUTES } from '../routers'
 import { MdOutlinePayment } from 'react-icons/md'
 import { GoHistory } from 'react-icons/go'
 import { RiRefund2Line, RiSimCard2Line } from 'react-icons/ri'
-import { FaRegChartBar } from 'react-icons/fa'
+// import { FaRegChartBar } from 'react-icons/fa'
 import { BiUser } from 'react-icons/bi'
 
 export const menuAdmin = (): MenuItemType[] => [
@@ -28,12 +28,12 @@ export const menuAdmin = (): MenuItemType[] => [
       }
     ]
   },
-  {
-    key: [KEY_MENU.STATISTICAL],
-    icon: <FaRegChartBar size={24} />,
-    label: 'Thống kê doanh thu',
-    url: ROUTES.PRIVATE.ADMIN.STATISTICAL
-  },
+  // {
+  //   key: [KEY_MENU.STATISTICAL],
+  //   icon: <FaRegChartBar size={24} />,
+  //   label: 'Thống kê doanh thu',
+  //   url: ROUTES.PRIVATE.ADMIN.STATISTICAL
+  // },
   {
     key: [KEY_MENU.CUSTOMER],
     icon: <BiUser size={24} />,
