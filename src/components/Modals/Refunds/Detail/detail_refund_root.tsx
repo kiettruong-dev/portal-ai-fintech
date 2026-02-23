@@ -1,20 +1,19 @@
 //node_modules
 import { useMemo } from 'react'
+import Link from 'antd/es/typography/Link'
+import { useNavigate } from 'react-router-dom'
+import { Col, Divider, Row, Tooltip, Typography } from 'antd'
+import dayjs from 'dayjs'
 //components
+import DetailRefundPayPal from './detail_refund_paypal'
+import { StatusRefund } from '../../../Status'
 //actions
 import { useModal } from '@/hooks'
 //selector
 //function
-//constants
-import { useNavigate } from 'react-router-dom'
-import { Button, Col, Divider, Row, Tooltip, Typography } from 'antd'
-import dayjs from 'dayjs'
-import { FORMAT_DATE, REFUND_METHOD } from '@/constants'
 import { formatMoney, useSortText } from '@/utils'
-import { StatusRefund } from '../../../Status'
-import DetailRefundGPay from './detail_refund_gpay'
-import DetailRefundPayPal from './detail_refund_paypal'
-import DetailRefundCrypto from './detail_refund_crypto'
+//constants
+import { FORMAT_DATE, REFUND_METHOD, ROUTES } from '@/constants'
 
 //styled
 const { Text } = Typography
@@ -28,25 +27,25 @@ const RootDetailRefund = () => {
   // -------------------------- QUERY -------------------------
   // -------------------------- FUNCTION ----------------------
   const handleNavigateOrder = () => {
-    navigate(`/order/${data?.orderId}`)
+    navigate(`${ROUTES.PRIVATE.ADMIN.DETAIL_ORDER.replace(':id', data?.orderId)}`)
+    handleCloseModal()
+  }
+  const handleNavigateCustomer = () => {
+    navigate(`${ROUTES.PRIVATE.ADMIN.DETAIL_CUSTOMER.replace(':id', data?.customer.id)}`)
     handleCloseModal()
   }
   const checkModal = (method: string) => {
     switch (method) {
-      case REFUND_METHOD.GPAY_WALLET_TO_BANK:
-        return DetailRefundGPay
       case REFUND_METHOD.PAYPAL_REFUND:
         return DetailRefundPayPal
-      case REFUND_METHOD.CRYPTO_REFUND:
-        return DetailRefundCrypto
       default:
         return null
     }
   }
   // -------------------------- EFFECT ------------------------
   // -------------------------- RENDER ------------------------
-  const WrapperModal = useMemo(() => checkModal(refundMethod), [refundMethod])
-  if (!WrapperModal) return null
+  const MetaDataModal = useMemo(() => checkModal(refundMethod), [refundMethod])
+  if (!MetaDataModal) return null
   // -------------------------- MAIN --------------------------
   return (
     <Row gutter={[16, 16]}>
@@ -58,13 +57,31 @@ const RootDetailRefund = () => {
       </Col>
       <Divider className='m-0' />
       <Col span={12}>
+        <Text>Mã đơn hoàn</Text>
+      </Col>
+      <Col span={12} style={{ textAlign: 'right' }}>
+        <Text copyable={{ text: data?.code }}>{useSortText(data.code, 6, 6)}</Text>
+      </Col>
+      <Divider className='m-0' />
+      <Col span={12}>
         <Text>Mã đơn mua ESim</Text>
       </Col>
       <Col span={12} style={{ textAlign: 'right' }}>
-        <Text copyable={{ text: data?.order.requestId }}>
-          <Button style={{ padding: 0 }} type='link' onClick={handleNavigateOrder}>
-            {useSortText(data?.order.requestId, 6, 6)}
-          </Button>
+        <Text copyable={{ text: data?.order.code }}>
+          <Link style={{ padding: 0 }} onClick={handleNavigateOrder}>
+            {useSortText(data?.order.code, 6, 6)}
+          </Link>
+        </Text>
+      </Col>
+      <Divider className='m-0' />
+      <Col span={12}>
+        <Text>Khách hàng</Text>
+      </Col>
+      <Col span={12} style={{ textAlign: 'right' }}>
+        <Text copyable={{ text: data?.customer.fullName }}>
+          <Link style={{ padding: 0 }} onClick={handleNavigateCustomer}>
+            {data.customer.fullName}
+          </Link>
         </Text>
       </Col>
       <Divider className='m-0' />
@@ -77,7 +94,7 @@ const RootDetailRefund = () => {
         </Text>
       </Col>
       <Divider className='m-0' />
-      <WrapperModal />
+      <MetaDataModal />
       <Col span={12}>
         <Text>Ghi chú / Lý do</Text>
       </Col>
@@ -89,7 +106,7 @@ const RootDetailRefund = () => {
         <Text>Trạng thái</Text>
       </Col>
       <Col span={12} style={{ textAlign: 'right' }}>
-        <StatusRefund useColor upperCase status={data?.transferStatus} variant='tag'></StatusRefund>
+        <StatusRefund width={150} useColor upperCase status={data?.transferStatus} variant='tag2'></StatusRefund>
       </Col>
       <Divider className='m-0' />
       <Col span={12}>
@@ -104,8 +121,8 @@ const RootDetailRefund = () => {
         <Text>Người thực hiện hoàn tiền</Text>
       </Col>
       <Col span={12} style={{ textAlign: 'right' }}>
-        <Tooltip title={data?.User.email}>
-          <Text>{data?.User.fullName}</Text>
+        <Tooltip title={data?.refunder.code}>
+          <Text>{data?.refunder.email}</Text>
         </Tooltip>
       </Col>
       <Divider className='m-0' />

@@ -13,8 +13,8 @@ export const useRefund = () => {
     pageSize: DEFAULT_PAGE_SIZE,
     search: null,
     status: null,
-    orderBy: null,
-    sortBy: null
+    from: null,
+    to: null
   }
   const queryListRefundParams = useQuery({
     queryKey: [KEY_QUERY.PARAMS_LIST_REFUND],

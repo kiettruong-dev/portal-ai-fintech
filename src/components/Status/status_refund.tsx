@@ -15,9 +15,10 @@ interface StatusRefundProp {
   upperCase?: boolean
   useColor?: boolean
   fontSize?: number
+  width?: string | number
 }
 const { Text } = Typography
-const StatusRefund = ({ variant, status, upperCase, useColor, fontSize = 16 }: StatusRefundProp) => {
+const StatusRefund = ({ variant, status, upperCase, useColor, fontSize = 16, width = '100%' }: StatusRefundProp) => {
   // -------------------------- VAR ---------------------------
   const mappingStatusRefund = {
     [STATUS_REFUND.ORDER_CANCEL]: {
@@ -80,7 +81,9 @@ const StatusRefund = ({ variant, status, upperCase, useColor, fontSize = 16 }: S
           style={{
             fontSize: '16px',
             padding: '2px 6px',
-            margin: 0
+            margin: 0,
+            textAlign: 'center',
+            width: width
           }}
           bordered={false}
           color={renderStatusRefund?.colorPreset}

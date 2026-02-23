@@ -14,8 +14,8 @@ export interface Bank {
 export interface FilterListRefund extends PaginatedRequest {
   status?: string | null
   search?: string | null
-  orderBy?: string | null
-  sortBy?: string | null
+  from?: string | null
+  to?: string | null
 }
 
 export interface CreateRefund {
@@ -30,7 +30,7 @@ export interface CreateRefund {
 }
 
 export interface CreateRefundPaypal {
-  requestId: string
+  orderCode: string
   reason: string
 }
 export interface CreateRefundCrypto {
@@ -40,40 +40,44 @@ export interface CreateRefundCrypto {
 }
 
 export interface RefundItem {
-  id: string
-  orderId: number
-  amount: number
-  currency: string
-  refunder: string
-  paymentMethod: string
-  refundMethod: string
-  accountNumber: string
-  type: string
-  fullName: string
-  bankCode: string
-  transferStatus: string
-  message: string
-  transferId: string
-  gpayOrderId: string
-  transferCreatedTime: string
-  transferStatusUpdatedTime: string
-  transferStatusUpdatedBy: string
-  createdAt: string
-  updatedAt: string
-  reason: string | null
-  txHash: string | null
-  metadata: any | null
-  User: {
-    id: string
-    email: string
+  accountNumber?: null
+  amount?: number
+  bankCode?: null
+  code?: string
+  createdAt?: string
+  currency?: string
+  customer?: {
+    code: string
     fullName: string
+    id: string
   }
-  order: {
-    id: number
+  fullName?: null
+  id: string
+  message?: string
+  metadata?: null
+  order?: {
+    code: string
     paymentId: string
     requestId: string
   }
+  orderId?: number
+  paymentMethod?: string
+  providerTransactionId?: string
+  reason?: string
+  refunder?: {
+    code: string
+    email: string
+    id: string
+  }
+  refundMethod?: string
+  transferCreatedTime?: null
+  transferId?: null
+  transferStatus?: string
+  transferStatusUpdatedBy?: string
+  transferStatusUpdatedTime?: null
+  type?: null
+  updatedAt?: string
 }
 
-export type ListRefundResponse = BaseResponseWithPagination<RefundItem[]>
+export type ListRefundResponse = BaseResponseWithPagination<RefundItem>
 export type ListBankResponse = BaseResponseWithPagination<Bank[]>

@@ -14,9 +14,9 @@ export const API_URL = {
   //REFUND
   BANKS: '/v1/refunds/banks',
   REFUND_GPAY: '/v1/refunds/gpay',
-  REFUND_PAYPAL: '/v1/refunds/paypal',
+  REFUND_PAYPAL: '/v1/orders/refund',
   REFUND_CRYPTO: '/v1/refunds/crypto',
-  REFUNDS: '/v1/refunds',
+  REFUNDS: '/v1/orders/refunds',
   //TICKET
   TICKET: '/v1/ticket',
   //STATISTICAL

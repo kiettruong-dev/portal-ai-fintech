@@ -2,7 +2,7 @@ import { menuEditor } from './menu_editor'
 import { KEY_MENU } from '../keys'
 import type { MenuItemType } from '@/types'
 import { ROUTES } from '../routers'
-import { MdCurrencyExchange, MdOutlinePayment } from 'react-icons/md'
+import { MdOutlinePayment } from 'react-icons/md'
 import { GoHistory } from 'react-icons/go'
 import { RiRefund2Line, RiSimCard2Line } from 'react-icons/ri'
 import { FaRegChartBar } from 'react-icons/fa'
@@ -46,12 +46,6 @@ export const menuAdmin = (): MenuItemType[] => [
     icon: <MdOutlinePayment size={24} />,
     label: 'Cấu hình thanh toán',
     url: ROUTES.PRIVATE.ADMIN.PAYMENT_CONFIG
-  },
-  {
-    key: [KEY_MENU.EXCHANGE_RATE],
-    icon: <MdCurrencyExchange size={24} />,
-    label: 'Cấu hình tỷ giá',
-    url: ROUTES.PRIVATE.ADMIN.EXCHANGE_RATE
   },
   ...menuEditor()
 ]

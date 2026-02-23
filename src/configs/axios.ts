@@ -1,8 +1,6 @@
 import axios, { AxiosError } from 'axios'
-import Cookies from 'js-cookie'
 import { getToken, setAccessToken } from '@/utils'
 import type { ResponseRefreshType } from '@/types'
-import { KEY_LOCAL } from '@/constants'
 import { API_URL } from '@/apis'
 
 const api = axios.create({
@@ -52,7 +50,7 @@ api.interceptors.response.use(
           }
           return api(newConfig)
         })
-        .catch((error) => {
+        .catch((error: any) => {
           console.log('error: ', error)
           // Cookies.remove(KEY_LOCAL.ACCESS_TOKEN)
           // location.reload()

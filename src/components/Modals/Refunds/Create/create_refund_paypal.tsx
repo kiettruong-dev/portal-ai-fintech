@@ -22,7 +22,7 @@ const CreateRefundPaypal = () => {
   // -------------------------- FUNCTIONS ---------------------
   const onFinish: FormProps['onFinish'] = (values) => {
     const payload: CreateRefundPayload = {
-      requestId: dataOrder?.requestId || '',
+      orderCode: dataOrder?.code || '',
       reason: values.reason
     }
     mutationRefundPaypal.mutate(payload)
@@ -37,7 +37,7 @@ const CreateRefundPaypal = () => {
         <Input.TextArea size='large' placeholder='Lý do hoàn tiền' rows={4} showCount maxLength={200}></Input.TextArea>
       </Item>
       <Item>
-        <Button type='primary' size='large' className='w-full' htmlType='submit'>
+        <Button type='primary' size='middle' className='w-full' htmlType='submit'>
           Xác Nhận Hoàn Tiền
         </Button>
       </Item>

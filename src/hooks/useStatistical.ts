@@ -10,7 +10,7 @@ export const useStatistical = (paymentGateway?: string | string[], method?: stri
     method: method,
     from: null,
     to: null,
-    status: STATUS_ORDER.ORDER_SUCCESS
+    status: STATUS_ORDER.ORDER_DELIVERED
   }
 
   const queryStatisticalRevenueParams = useQuery({

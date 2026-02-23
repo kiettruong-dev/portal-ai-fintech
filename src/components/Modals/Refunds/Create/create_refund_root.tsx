@@ -1,9 +1,7 @@
 //node_modules
 import { useMemo } from 'react'
 //components
-import CreateRefundGPay from './create_refund_gpay'
 import CreateRefundPaypal from './create_refund_paypal'
-import CreateRefundCrypto from './create_refund_crypto'
 //actions
 import { useModal } from '@/hooks'
 //selector
@@ -24,12 +22,8 @@ const RootCreateRefund = () => {
 
   const checkModal = (method: string) => {
     switch (method) {
-      case KEY_METHOD_NAME.GPAY:
-        return CreateRefundGPay
       case KEY_METHOD_NAME.PAYPAL:
         return CreateRefundPaypal
-      case KEY_METHOD_NAME.CRYPTO:
-        return CreateRefundCrypto
       default:
         return null
     }
