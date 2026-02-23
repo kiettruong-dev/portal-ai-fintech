@@ -1,4 +1,4 @@
-# GoeSIM Portal
+# GoeSIM Portal.
 
 ## Tech stack (Frontend)
 
