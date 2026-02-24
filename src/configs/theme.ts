@@ -10,20 +10,27 @@ export const theme: ThemeConfig = {
       paddingBlockLG: 10,
       inputFontSizeLG: 18,
 
-      paddingBlock: 7
+      paddingBlock: 7,
+      activeBorderColor: '#31B099',
+      hoverBorderColor: '#31B099'
+    },
+    Select: {
+      activeBorderColor: '#31B099',
+      hoverBorderColor: '#31B099',
+      optionSelectedBg: '#31B0991A'
     },
     Menu: {
-      itemSelectedBg: '#389e0d',
+      itemSelectedBg: '#31B099',
       itemSelectedColor: '#fff',
       subMenuItemBg: 'transparent',
-      subMenuItemSelectedColor: '#389e0d'
+      subMenuItemSelectedColor: '#31B099'
     },
     Button: {
-      colorPrimary: '#389e0d',
-      colorPrimaryHover: '#52c41a',
-      colorPrimaryBg: '#389e0d',
+      colorPrimary: '#31B099',
+      colorPrimaryHover: '#27917d',
+      colorPrimaryBg: '#31B099',
 
-      textTextHoverColor: '#52c41a',
+      textTextHoverColor: '#27917d',
 
       contentFontSizeLG: 22,
       controlHeightLG: 45,
@@ -32,20 +39,24 @@ export const theme: ThemeConfig = {
       contentFontSize: 18
     },
     Tabs: {
-      itemSelectedColor: '#389e0d',
-      itemHoverColor: '#389e0d',
-      inkBarColor: '#389e0d'
+      itemSelectedColor: '#31B099',
+      itemHoverColor: '#31B099',
+      inkBarColor: '#31B099'
     },
     DatePicker: {
-      activeBorderColor: '#389e0d',
-      hoverBorderColor: '#389e0d',
-      colorPrimary: '#389e0d',
-      cellHoverWithRangeBg: '#fff7f2',
-      cellActiveWithRangeBg: '#fff7f2'
+      activeBorderColor: '#31B099',
+      hoverBorderColor: '#31B099',
+      colorPrimary: '#31B099',
+      cellHoverWithRangeBg: '#31B0991A',
+      cellActiveWithRangeBg: '#31B0991A'
     },
     Collapse: {
       headerPadding: 0,
       contentPadding: 0
+    },
+    Pagination: {
+      colorPrimary: '#31B099',
+      colorPrimaryHover: '#27917d'
     },
     Table: { cellPaddingInline: 0 }
   }

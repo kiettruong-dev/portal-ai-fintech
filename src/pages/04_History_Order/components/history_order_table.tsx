@@ -167,7 +167,7 @@ const HistoryOrderTable = () => {
       className='label-table-center'
       dataSource={data}
       columns={columns}
-      scroll={{ x: 'max-content' }}
+      scroll={{ x: 'max-content', y: 400 }}
     ></Table>
   )
 }

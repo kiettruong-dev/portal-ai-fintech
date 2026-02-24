@@ -142,7 +142,7 @@ const CustomerTable = () => {
       className='label-table-center'
       dataSource={data}
       columns={columns}
-      scroll={{ x: 'max-content' }}
+      scroll={{ x: 'max-content', y: 400 }}
       pagination={{
         pageSize: queryListCustomerParams.data.pageSize || DEFAULT_PAGE_SIZE,
         showSizeChanger: true,
