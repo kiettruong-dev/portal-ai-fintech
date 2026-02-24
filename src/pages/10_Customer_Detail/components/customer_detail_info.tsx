@@ -49,13 +49,13 @@ const CustomerDetailInfo = ({ customer }: { customer: CustomerItem | undefined }
         </Tooltip> */}
       </Flex>
       <Row gutter={[32, 16]}>
-        <Col span={4}>
+        <Col lg={12} xxl={4}>
           <Flex vertical gap={6}>
             <Text type='secondary'>Mã khách hàng:</Text>
             <Text copyable>{customer?.code}</Text>
           </Flex>
         </Col>
-        <Col span={4}>
+        <Col lg={12} xxl={4}>
           <Flex vertical gap={6}>
             <Text type='secondary'>Địa chỉ email:</Text>
             <Tooltip placement='top' title={customer?.email}>
@@ -65,13 +65,13 @@ const CustomerDetailInfo = ({ customer }: { customer: CustomerItem | undefined }
             </Tooltip>
           </Flex>
         </Col>
-        <Col span={4}>
+        <Col lg={12} xxl={4}>
           <Flex vertical gap={6}>
             <Text type='secondary'>Số điện thoại:</Text>
             <Text copyable={!!customer?.phone}>{customer?.phone || DEFAULT_NULL}</Text>
           </Flex>
         </Col>
-        <Col span={4}>
+        <Col lg={12} xxl={4}>
           <Flex vertical gap={6}>
             <Text type='secondary'>Địa chỉ:</Text>
             <Tooltip
@@ -84,13 +84,13 @@ const CustomerDetailInfo = ({ customer }: { customer: CustomerItem | undefined }
             </Tooltip>
           </Flex>
         </Col>
-        <Col span={4}>
+        <Col lg={12} xxl={4}>
           <Flex vertical gap={6}>
             <Text type='secondary'>Trạng thái:</Text>
             <StatusCustomer upperCase status={customer?.status as string} variant='tag'></StatusCustomer>
           </Flex>
         </Col>
-        <Col span={4}>
+        <Col lg={12} xxl={4}>
           <Flex vertical gap={6}>
             <Text type='secondary'>Trạng thái mua hàng:</Text>
             <StatusPurchase upperCase status={customer?.statusPurchase as string} variant='tag'></StatusPurchase>

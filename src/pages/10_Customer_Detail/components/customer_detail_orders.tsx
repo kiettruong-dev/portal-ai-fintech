@@ -15,13 +15,15 @@ import { renderNumericalItem, useSortText } from '@/utils'
 import useDebounce from '@/utils/useDebounce'
 //contexts
 //constants
-import { STATUS_ORDER_VNAME } from '@/constants'
+import { ROUTES, STATUS_ORDER_VNAME } from '@/constants'
 import { DEFAULT_PAGE_SIZE, DEFAULT_PAGE_SIZE_OPTIONS, FORMAT_DATE } from '@/constants/common'
 import { BiDetail } from 'react-icons/bi'
+import { useNavigate } from 'react-router-dom'
 
 //styles
 const CustomerDetailOrders = ({ customerId }: { customerId: string }) => {
   // -------------------------- VAR ---------------------------
+  const navigate = useNavigate()
   // -------------------------- STATE -------------------------
   const [search, setSearch] = useState<string | null>(null)
   const textDebounce = useDebounce(search, 500)
@@ -33,7 +35,7 @@ const CustomerDetailOrders = ({ customerId }: { customerId: string }) => {
   // -------------------------- QUERIES -----------------------
   // -------------------------- FUNCTIONS ---------------------
   const handleDetail = (record: any) => {
-    window.open(`/admin/orders/${record.id}`, '_blank')
+    navigate(ROUTES.PRIVATE.ADMIN.DETAIL_ORDER.replace(':id', record.id.toString()))
   }
   const handlePaginate = (pagination: PaginationProps) => {
     handleChangeParamsListOrderByCustomer({

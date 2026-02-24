@@ -11,14 +11,14 @@ import useDebounce from '@/utils/useDebounce'
 //contexts
 //constants
 import { currencies, STATUS_COMMON } from '@/constants'
-import { PaymentMethod } from '@/constants/payment_config'
+// import { PaymentMethod } from '@/constants/payment_config'
 import { IoSearchOutline } from 'react-icons/io5'
 
 //styles
 const PaymentConfigFilter = () => {
   // -------------------------- VAR ---------------------------
   // -------------------------- STATE -------------------------
-  const [method, setMethod] = useState(null)
+  // const [method, setMethod] = useState(null)
   const [currency, setCurrency] = useState(null)
   const [status, setStatus] = useState(null)
   const [statusFee, setStatusFee] = useState(null)
@@ -34,13 +34,13 @@ const PaymentConfigFilter = () => {
     () =>
       handleChangeParamsListPaymentConfig({
         ...queryListPaymentConfigParams.data,
-        method,
+        // method,
         currency,
         status,
         statusFee,
         name: textDebounce as string
       }),
-    [method, currency, status, statusFee, textDebounce]
+    [/* method, */ currency, status, statusFee, textDebounce]
   )
   // -------------------------- RENDER ------------------------
   const optionStatus = [
@@ -58,15 +58,15 @@ const PaymentConfigFilter = () => {
     }
   })
 
-  const optionMethod = [
-    { label: t('common.status_all').toUpperCase(), value: null },
-    ...Object.values(PaymentMethod).map((item) => {
-      return {
-        label: item.toUpperCase(),
-        value: item
-      }
-    })
-  ]
+  // const optionMethod = [
+  //   { label: t('common.status_all').toUpperCase(), value: null },
+  //   ...Object.values(PaymentMethod).map((item) => {
+  //     return {
+  //       label: item.toUpperCase(),
+  //       value: item
+  //     }
+  //   })
+  // ]
 
   // -------------------------- MAIN --------------------------
 
@@ -81,7 +81,7 @@ const PaymentConfigFilter = () => {
             onChange={(e) => setSearch(e.target.value)}
           />
         </Col>
-        <Col xs={24} md={12} lg={4}>
+        {/* <Col xs={24} md={12} lg={4}>
           <Select
             onChange={(value) => setMethod(value)}
             options={optionMethod}
@@ -89,7 +89,7 @@ const PaymentConfigFilter = () => {
             placeholder={'Phương thức thanh toán'}
             style={{ width: '100%' }}
           ></Select>
-        </Col>
+        </Col> */}
         <Col xs={24} md={8} lg={4}>
           <Select
             options={[{ label: t('common.status_all').toUpperCase(), value: null }, ...optionCurrency]}
@@ -102,7 +102,7 @@ const PaymentConfigFilter = () => {
           ></Select>
         </Col>
 
-        <Col xs={24} md={8} lg={4}>
+        <Col xs={24} md={8} lg={6}>
           <Select
             onChange={(value) => setStatus(value)}
             options={optionStatus}
@@ -111,7 +111,7 @@ const PaymentConfigFilter = () => {
             style={{ width: '100%' }}
           ></Select>
         </Col>
-        <Col xs={24} md={8} lg={4}>
+        <Col xs={24} md={8} lg={6}>
           <Select
             onChange={(value) => setStatusFee(value)}
             options={optionStatus}

@@ -1,19 +1,18 @@
 //node_modules
-//components
-//hooks
-//utils
-//contexts
-//constants
-
 import { Col, Flex, Row } from 'antd'
 import { BiDollar } from 'react-icons/bi'
 import { GoHistory } from 'react-icons/go'
 import { MdOutlineSimCard } from 'react-icons/md'
 import Text from 'antd/es/typography/Text'
 import Title from 'antd/es/typography/Title'
-import { useCustomer } from '@/hooks'
 import { useQuery } from '@tanstack/react-query'
 import dayjs from 'dayjs'
+//components
+//hooks
+import { useCustomer } from '@/hooks'
+//utils
+//contexts
+//constants
 
 //styles
 const CustomerDetailStatistics = ({ customerId }: { customerId: string }) => {
@@ -32,7 +31,7 @@ const CustomerDetailStatistics = ({ customerId }: { customerId: string }) => {
   return (
     <Flex vertical gap={16} style={{ marginTop: '28px' }}>
       <Row gutter={[24, 24]}>
-        <Col span={8}>
+        <Col lg={12} xxl={8}>
           <ModuleItem
             title='Tổng Số Đơn Hàng'
             valueSuccess={statistics?.totalOrdersSuccess || 0}
@@ -44,7 +43,7 @@ const CustomerDetailStatistics = ({ customerId }: { customerId: string }) => {
             icon={<MdOutlineSimCard size={24} color='#1890ff' />}
           />
         </Col>
-        <Col span={8}>
+        <Col lg={12} xxl={8}>
           <ModuleItem
             title='Tổng Giá Trị Đơn Hàng'
             valueSuccess={Number(statistics?.totalAmountOrdersSuccess.toFixed(2)) || 0}
@@ -57,7 +56,7 @@ const CustomerDetailStatistics = ({ customerId }: { customerId: string }) => {
             suffix={'$'}
           />
         </Col>
-        <Col span={8}>
+        <Col lg={24} xxl={8}>
           <ModuleItem
             title='Đơn Hàng Gần Nhất'
             valueSuccess={Number(statistics?.lastOrder?.totalAmount.toFixed(2)) || 0}

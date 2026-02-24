@@ -53,7 +53,7 @@ const CustomerFilter = () => {
   return (
     <Flex vertical align='center'>
       <Row className='w-full' gutter={[16, 16]}>
-        <Col xs={24} md={24} lg={12}>
+        <Col xs={24} md={24} lg={12} xxl={12}>
           <Input
             onChange={(e) => setSearch(e.target.value)}
             allowClear
@@ -63,7 +63,7 @@ const CustomerFilter = () => {
             prefix={<IoSearchOutline size={20} />}
           ></Input>
         </Col>
-        <Col xs={24} md={24} lg={4}>
+        <Col xs={24} md={24} lg={12} xxl={4}>
           <Select
             placeholder='Trạng thái khách hàng'
             size='large'
@@ -74,7 +74,7 @@ const CustomerFilter = () => {
             allowClear
           ></Select>
         </Col>
-        <Col xs={24} md={24} lg={4}>
+        <Col xs={24} md={24} lg={12} xxl={4}>
           <Select
             placeholder='Trạng thái mua hàng'
             size='large'
@@ -85,7 +85,7 @@ const CustomerFilter = () => {
             allowClear
           ></Select>
         </Col>
-        <Col xs={24} md={24} lg={4}>
+        <Col xs={24} md={24} lg={12} xxl={4}>
           <Select
             placeholder='Phương thức đăng ký'
             size='large'
