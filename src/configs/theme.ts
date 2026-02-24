@@ -14,6 +14,10 @@ export const theme: ThemeConfig = {
       activeBorderColor: '#31B099',
       hoverBorderColor: '#31B099'
     },
+    InputNumber: {
+      activeBorderColor: '#31B099',
+      hoverBorderColor: '#31B099'
+    },
     Select: {
       activeBorderColor: '#31B099',
       hoverBorderColor: '#31B099',

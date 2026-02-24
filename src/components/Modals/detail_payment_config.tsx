@@ -96,7 +96,7 @@ const DetailPaymentConfig = () => {
 
   return isEdit ? (
     <Form layout='vertical' form={form} className='m-0' onFinish={handleUpdate}>
-      <Row gutter={[16, 16]}>
+      <Row gutter={[8, 0]}>
         <Col xs={24} lg={24}>
           <Item
             name='name'
@@ -108,7 +108,7 @@ const DetailPaymentConfig = () => {
               }
             ]}
           >
-            <Select showSearch options={optionGateway} size='large' placeholder='Cổng thanh toán'></Select>
+            <Select disabled showSearch options={optionGateway} size='large' placeholder='Cổng thanh toán'></Select>
           </Item>
         </Col>
         <Col xs={24} lg={24}>
@@ -122,7 +122,13 @@ const DetailPaymentConfig = () => {
               }
             ]}
           >
-            <Select showSearch options={optionMethod} size='large' placeholder='Phương thức thanh toán'></Select>
+            <Select
+              disabled
+              showSearch
+              options={optionMethod}
+              size='large'
+              placeholder='Phương thức thanh toán'
+            ></Select>
           </Item>
         </Col>
         <Col xs={24} lg={24}>
@@ -136,7 +142,7 @@ const DetailPaymentConfig = () => {
               }
             ]}
           >
-            <Select showSearch options={optionCurrency} size='large' placeholder='Loại tiền'></Select>
+            <Select disabled showSearch options={optionCurrency} size='large' placeholder='Loại tiền'></Select>
           </Item>
         </Col>
         <Col xs={24} lg={24}>
@@ -157,7 +163,7 @@ const DetailPaymentConfig = () => {
               min={0}
               max={100}
               step={0.1}
-              addonAfter='%'
+              suffix='%'
             />
           </Item>
         </Col>
