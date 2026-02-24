@@ -115,9 +115,9 @@ const HistoryOrderTable = () => {
       key: 'totalAmount',
       width: 180,
       align: 'right',
-      render: (text, record) => (
+      render: (value, record) => (
         <Text>
-          {formatMoney(text, 0, 18)} {record.currency}
+          {formatMoney(value, 0, 2)} {record.currency}
         </Text>
       )
     },
@@ -129,7 +129,7 @@ const HistoryOrderTable = () => {
       align: 'right',
       render: (value, record) => (
         <Text>
-          {value} {record.currency}
+          {formatMoney(value, 0, 2)} {record.currency}
         </Text>
       )
     },
