@@ -2,7 +2,7 @@
   "rewrites": [
     {
       "source": "/v1/:match*",
-      "destination": "https://api-dev.goesim.com.vn/v1/:match*"
+      "destination": "https://api-dev.aifintech.jp/v1/:match*"
     },
     {
       "source": "/:match*",
