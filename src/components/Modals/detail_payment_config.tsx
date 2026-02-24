@@ -336,7 +336,7 @@ const DetailPaymentConfig = () => {
         <>
           <Col span={12}>Người cập nhật: </Col>
           <Col span={12} style={{ textAlign: 'right' }}>
-            {data.updatedByUser.fullName}
+            {data.updatedByUser.email}
           </Col>
           <Divider className='m-0' />
         </>
