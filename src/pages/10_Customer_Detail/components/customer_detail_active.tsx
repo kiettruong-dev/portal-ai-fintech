@@ -1,15 +1,15 @@
 //node_modules
+import { Col, Flex, Row } from 'antd'
+import Text from 'antd/es/typography/Text'
+import dayjs from 'dayjs'
 //components
+import { AuthMethod } from '@/components'
 //hooks
 //utils
 //contexts
 //constants
 
-import { AuthMethod } from '@/components'
 import { FORMAT_DATE } from '@/constants'
-import { Col, Flex, Row, Table } from 'antd'
-import Text from 'antd/es/typography/Text'
-import dayjs from 'dayjs'
 
 //styles
 const CustomerDetailActive = ({
@@ -60,7 +60,7 @@ const CustomerDetailActive = ({
           </Flex>
         </Col>
       </Row>
-      <Table />
+      {/* <Table /> */}
     </Flex>
   )
 }

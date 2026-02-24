@@ -1,9 +1,9 @@
 //node_modules
 import { STATUS_CUSTOMER } from '@/constants/status/status_user'
-import { Button, Col, Flex, Row, Tag, Tooltip } from 'antd'
+import { Col, Flex, Row, Tag, Tooltip } from 'antd'
 import Title from 'antd/es/typography/Title'
 import Text from 'antd/es/typography/Text'
-import { FiEdit3 } from 'react-icons/fi'
+// import { FiEdit3 } from 'react-icons/fi'
 import { GoDotFill } from 'react-icons/go'
 //components
 import { StatusCustomer, StatusPurchase } from '@/components'
@@ -44,9 +44,9 @@ const CustomerDetailInfo = ({ customer }: { customer: CustomerItem | undefined }
               </Tooltip>
             )}
         </Flex>
-        <Tooltip placement='left' title={'Chỉnh sửa thông tin khách hàng'}>
+        {/* <Tooltip placement='left' title={'Chỉnh sửa thông tin khách hàng'}>
           <Button type='text' size='middle' icon={<FiEdit3 size={23} />}></Button>
-        </Tooltip>
+        </Tooltip> */}
       </Flex>
       <Row gutter={[32, 16]}>
         <Col span={4}>
