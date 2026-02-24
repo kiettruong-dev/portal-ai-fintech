@@ -41,10 +41,9 @@ const DetailPaymentConfig = () => {
   // -------------------------- QUERIES -----------------------
   // -------------------------- FUNCTIONS ---------------------
   const handleUpdate: FormProps['onFinish'] = (values) => {
-    const { name, ...rest } = values
+    const { name, method, currency, ...rest } = values
     const dataPayload = {
-      ...rest,
-      gateway: values.name
+      ...rest
     }
     mutationUpdate.mutate({
       id: data.id,
